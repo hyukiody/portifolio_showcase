@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Henrique Yamaguti — Engineering &amp; Systems Showcase</title>
-  <meta name="description" content="Discrete showcase preview of production systems, edge AI, and infrastructure engineering by Henrique Yukio Dias Yamaguti." />
+  <title>Henrique Yukio — Desenvolvedor de Software · Pesquisa &amp; Design de Sistemas</title>
+  <meta name="description" content="Henrique Yukio · Desenvolvimento de Software, Pesquisa e Design de Sistemas. Notas técnicas sobre agentes locais, daemons em Rust e serviços web orientados a eventos." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='13' font-weight='600'%3EHY%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Henrique Yamaguti — Engineering &amp; Systems Showcase" />
-  <meta property="og:description" content="Discrete showcase preview of production systems, edge AI, and infrastructure engineering by Henrique Yukio Dias Yamaguti." />
+  <meta property="og:title" content="Henrique Yukio — Desenvolvedor de Software · Pesquisa &amp; Design de Sistemas" />
+  <meta property="og:description" content="Engenharia de sistemas que cabem no seu bolso. Notas de bancada sobre agentes locais, processamento passivo em Rust e serviços orientados a eventos." />
   <meta name="theme-color" content="#fafaf8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,8 +53,8 @@
 </head>
 <body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-stone-900 selection:text-white">
   <!-- Skip to content link for keyboard accessibility -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium">
-    Skip to main content
+  <a href="#main-content" id="skip-link" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium">
+    Ir para o conteúdo principal
   </a>
 
   <!-- Site Header -->
@@ -62,31 +62,44 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#/" id="brand-link" class="flex items-center gap-2.5 group min-w-0">
         <span class="w-8 h-8 rounded-lg bg-ink text-white flex items-center justify-center font-mono text-xs font-semibold tracking-tight shrink-0">HY</span>
-        <span class="font-semibold text-sm sm:text-base tracking-tight truncate">Henrique Yamaguti</span>
+        <span class="font-semibold text-sm sm:text-base tracking-tight truncate">Henrique Yukio</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-6 text-sm font-medium text-muted">
-        <a href="#work" data-nav-section="work" class="hover:text-ink transition-colors">Selected work</a>
-        <a href="#about" data-nav-section="about" class="hover:text-ink transition-colors">About</a>
-        <a href="#contact" data-nav-section="contact" class="hover:text-ink transition-colors">Contact</a>
+      <nav aria-label="Navegação principal" class="hidden sm:flex items-center gap-5 text-sm font-medium text-muted">
+        <a href="#work" data-nav-section="work" data-i18n="navWork" class="hover:text-ink transition-colors">Trilhas &amp; Notas</a>
+        <a href="#about" data-nav-section="about" data-i18n="navAbout" class="hover:text-ink transition-colors">Filosofia</a>
+        <a href="#contact" data-nav-section="contact" data-i18n="navContact" class="hover:text-ink transition-colors">Contato</a>
+
+        <!-- Language Switcher -->
+        <div role="group" aria-label="Idioma / Language" class="inline-flex items-center rounded-full border border-hairline bg-white p-0.5 text-[11px] font-mono">
+          <button type="button" data-lang-btn="pt" class="px-2.5 py-1 rounded-full transition-colors">PT</button>
+          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-full transition-colors">EN</button>
+        </div>
+
         <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ink bg-white border border-hairline hover:border-stone-400 px-3 py-1.5 rounded-full text-xs font-medium transition-colors">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           GitHub
         </a>
       </nav>
 
-      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="sm:hidden inline-flex items-center justify-center p-2 rounded-lg border border-hairline bg-white text-ink" aria-label="Toggle navigation menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
+      <div class="sm:hidden flex items-center gap-2">
+        <div role="group" aria-label="Idioma / Language" class="inline-flex items-center rounded-full border border-hairline bg-white p-0.5 text-[11px] font-mono">
+          <button type="button" data-lang-btn="pt" class="px-2 py-1 rounded-full transition-colors">PT</button>
+          <button type="button" data-lang-btn="en" class="px-2 py-1 rounded-full transition-colors">EN</button>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center p-2 rounded-lg border border-hairline bg-white text-ink" aria-label="Abrir menu de navegação">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden sm:hidden border-t border-hairline bg-white px-4 py-3 space-y-2">
-      <a href="#work" data-nav-section="work" class="block py-2 text-sm font-medium text-ink">Selected work</a>
-      <a href="#about" data-nav-section="about" class="block py-2 text-sm font-medium text-ink">About</a>
-      <a href="#contact" data-nav-section="contact" class="block py-2 text-sm font-medium text-ink">Contact</a>
+      <a href="#work" data-nav-section="work" data-i18n="navWork" class="block py-2 text-sm font-medium text-ink">Trilhas &amp; Notas</a>
+      <a href="#about" data-nav-section="about" data-i18n="navAbout" class="block py-2 text-sm font-medium text-ink">Filosofia</a>
+      <a href="#contact" data-nav-section="contact" data-i18n="navContact" class="block py-2 text-sm font-medium text-ink">Contato</a>
       <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer" class="block py-2 text-sm font-medium text-blue-700">GitHub (@hyukiody) ↗</a>
     </div>
   </header>
@@ -100,81 +113,81 @@
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-muted mb-5">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Showcase-Only Portfolio Preview · Cruz das Almas, BA
+            <span data-i18n="heroBadge">Henrique Yukio · Desenvolvimento de Software, Pesquisa e Design de Sistemas</span>
           </div>
-          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.12] mb-5">
-            Systems engineering and web architecture built for real constraints.
+          <h1 data-i18n="heroHeadline" class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.12] mb-5">
+            Engenharia de sistemas que cabem no seu bolso.
           </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed mb-7">
-            I’m <strong class="font-semibold text-ink">Henrique Yukio Dias Yamaguti</strong> — a systems and software engineer building constrained edge AI pipelines, autonomous storage daemons, and resilient compute infrastructure.
+          <p data-i18n="heroBio" class="text-base sm:text-lg text-muted leading-relaxed mb-7">
+            Sou <strong class="font-semibold text-ink">Henrique Yukio</strong> — desenvolvedor de software focado em pesquisa e design de sistemas. O propósito deste portal é socializar conhecimento e democratizar o acesso à informação técnica, um direito de todos. Engenharia avançada não precisa depender de infraestrutura inacessível: aqui exploramos ideias de ponta de forma direta, prática e sem barreiras.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="#work" data-nav-section="work" class="inline-flex items-center gap-2 bg-ink text-white hover:bg-stone-800 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors">
-              Selected work
+              <span data-i18n="heroPrimaryCta">Explorar trilhas</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </a>
-            <a href="#contact" data-nav-section="contact" class="inline-flex items-center gap-2 bg-white text-ink border border-hairline hover:border-stone-400 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors">
-              Contact &amp; profiles
+            <a href="#contact" data-nav-section="contact" data-i18n="heroSecondaryCta" class="inline-flex items-center gap-2 bg-white text-ink border border-hairline hover:border-stone-400 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors">
+              Contato &amp; discussões
             </a>
           </div>
         </div>
       </section>
 
-      <!-- Selected Work Section -->
+      <!-- Selected Work / Blog Tracks Section -->
       <section id="work" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-hairline">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Research &amp; Engineering Focus</p>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Selected work</h2>
+            <p data-i18n="workEyebrow" class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Pesquisa e Desenvolvimento : Software Design</p>
+            <h2 data-i18n="workHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Caderno técnico &amp; trilhas</h2>
           </div>
 
           <!-- Lightweight Client-Side Theme Filters -->
-          <div id="category-filters" role="group" aria-label="Filter tracks by domain" class="flex flex-wrap items-center gap-2">
-            <!-- Rendered dynamically from PROJECTS data -->
+          <div id="category-filters" role="group" aria-label="Filtrar trilhas por editoria" class="flex flex-wrap items-center gap-2">
+            <!-- Rendered dynamically -->
           </div>
         </div>
 
         <p id="filter-status" class="sr-only" aria-live="polite"></p>
 
-        <!-- Curated Project Cards Grid -->
-        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Rendered dynamically from PROJECTS data -->
+        <!-- Blog Tracks Grid -->
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered dynamically -->
         </div>
       </section>
 
-      <!-- About / Approach Section -->
+      <!-- About / Philosophy Section -->
       <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-hairline">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div class="lg:col-span-5">
-            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">About &amp; Approach</p>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-4">
-              Visual precision meets verifiable systems engineering.
+            <p data-i18n="aboutEyebrow" class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Filosofia do Portal</p>
+            <h2 data-i18n="aboutHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-4">
+              Notas de bancada, sem caixa-preta.
             </h2>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              My background bridges visual precision and systems engineering. Whether I am building a low-priority Rust storage daemon or a time-multiplexed local orchestrator, I keep scope explicit, document trade-offs honestly, and separate conceptual architectures from production deployments.
+            <p data-i18n="aboutBody" class="text-sm sm:text-base text-muted leading-relaxed">
+              Compartilho decisões de arquitetura, gargalos reais e soluções enxutas que funcionam em hardware comum — separando o que já roda em produção do que ainda está em experimento.
             </p>
           </div>
 
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-white border border-hairline rounded-xl p-5">
               <div class="font-mono text-xs text-muted mb-2">01 / RIGOR</div>
-              <h3 class="font-semibold text-sm text-ink mb-1.5">Constraint-first design</h3>
-              <p class="text-xs text-muted leading-relaxed">
-                Designing explicitly for hardware ceilings, latency budgets, and reproducibility instead of assuming unlimited cloud compute.
+              <h3 data-i18n="pillar1Title" class="font-semibold text-sm text-ink mb-1.5">Design sob restrições</h3>
+              <p data-i18n="pillar1Body" class="text-xs text-muted leading-relaxed">
+                Projetar explicitamente para tetos de hardware, orçamento de latência e reprodutibilidade em vez de assumir nuvem ilimitada.
               </p>
             </div>
             <div class="bg-white border border-hairline rounded-xl p-5">
-              <div class="font-mono text-xs text-muted mb-2">02 / BOUNDARIES</div>
-              <h3 class="font-semibold text-sm text-ink mb-1.5">Clean isolation</h3>
-              <p class="text-xs text-muted leading-relaxed">
-                Modular architectures, typed data contracts, air-gapped containers, and automated tests that keep systems maintainable.
+              <div class="font-mono text-xs text-muted mb-2">02 / ACESSO</div>
+              <h3 data-i18n="pillar2Title" class="font-semibold text-sm text-ink mb-1.5">Conhecimento aberto</h3>
+              <p data-i18n="pillar2Body" class="text-xs text-muted leading-relaxed">
+                Ideias de ponta explicadas de forma direta e prática, democratizando fundamentos de sistemas sem barreiras artificiais.
               </p>
             </div>
             <div class="bg-white border border-hairline rounded-xl p-5">
-              <div class="font-mono text-xs text-muted mb-2">03 / CLARITY</div>
-              <h3 class="font-semibold text-sm text-ink mb-1.5">Honest scope</h3>
-              <p class="text-xs text-muted leading-relaxed">
-                Every track marks its validation stage—Production-Verified, Active R&amp;D, or Conceptual Research—demonstrating domain rigor without exposing proprietary specs.
+              <div class="font-mono text-xs text-muted mb-2">03 / CLAREZA</div>
+              <h3 data-i18n="pillar3Title" class="font-semibold text-sm text-ink mb-1.5">Escopo honesto</h3>
+              <p data-i18n="pillar3Body" class="text-xs text-muted leading-relaxed">
+                Cada trilha sinaliza seu estágio real — Em Produção, P&amp;D Ativo ou Pesquisa — mantendo sigilo sobre repositórios internos.
               </p>
             </div>
           </div>
@@ -185,12 +198,12 @@
       <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-hairline">
         <div class="bg-white border border-hairline rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-xl">
-            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Contact &amp; Profiles</p>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-3">
-              Open to remote engineering, R&amp;D, and research collaborations.
+            <p data-i18n="contactEyebrow" class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Contato &amp; Disponibilidade</p>
+            <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-3">
+              Aberto a discussões técnicas, desenvolvimento comissionado (sob demanda) e contratação para vagas remotas.
             </h2>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Reach out directly by email for systems and edge AI engineering, infrastructure R&amp;D, or full-stack roles.
+            <p data-i18n="contactBody" class="text-sm sm:text-base text-muted leading-relaxed">
+              Envie um e-mail para trocar ideias sobre alguma nota técnica, encomendar soluções sob medida ou conversar sobre oportunidades em engenharia de software e sistemas.
             </p>
           </div>
 
@@ -199,16 +212,13 @@
               <a href="mailto:hyukio.yama@gmail.com" class="inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-stone-800 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex-1">
                 hyukio.yama@gmail.com
               </a>
-              <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg border border-hairline bg-paper hover:bg-stone-100 text-xs font-medium text-ink transition-colors" aria-label="Copy email address to clipboard">
-                Copy
+              <button id="copy-email-btn" type="button" data-i18n="copyBtn" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg border border-hairline bg-paper hover:bg-stone-100 text-xs font-medium text-ink transition-colors" aria-label="Copiar endereço de e-mail">
+                Copiar
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-hairline hover:border-stone-400 text-xs font-medium text-ink transition-colors">
                 GitHub · @hyukiody ↗
-              </a>
-              <a href="https://github.com/ysIo-plt-eng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-hairline hover:border-stone-400 text-xs font-medium text-ink transition-colors">
-                YiStudio Org ↗
               </a>
             </div>
           </div>
@@ -216,9 +226,9 @@
       </section>
     </div>
 
-    <!-- PROJECT DETAIL VIEW (#/projects/:slug) -->
+    <!-- TRACK DETAIL VIEW (#/tracks/:slug) -->
     <article id="detail-view" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14" aria-live="polite">
-      <!-- Populated dynamically by renderProjectDetail() -->
+      <!-- Populated dynamically -->
     </article>
   </main>
 
@@ -226,22 +236,22 @@
   <footer class="border-t border-hairline bg-paper">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
       <div>
-        <span class="font-medium text-ink">Henrique Yukio Dias Yamaguti</span> · Static-first GitHub Pages showcase (no tracking, no backend).
+        <span class="font-medium text-ink">Henrique Yukio</span> · <span data-i18n="footerLeft">Portal estático no GitHub Pages (sem rastreamento, sem backend).</span>
       </div>
       <div class="flex items-center gap-4">
-        <span>Editorial thumbnails are illustrative previews; live demos linked where public.</span>
-        <a href="#/" id="footer-top-link" class="text-ink font-medium hover:underline shrink-0">Back to top ↑</a>
+        <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub · @hyukiody ↗</a>
+        <a href="#/" id="footer-top-link" data-i18n="backToTop" class="text-ink font-medium hover:underline shrink-0">Voltar ao topo ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Accessible Image Lightbox Overlay (Secondary Preview Only) -->
+  <!-- Accessible Image Lightbox Overlay -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" class="hidden fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-stone-200">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-hairline">
         <p id="lightbox-caption" class="text-xs sm:text-sm font-medium text-ink truncate pr-4"></p>
         <button id="lightbox-close" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium text-ink transition-colors">
-          Close <span class="font-mono text-[10px] text-muted">ESC</span>
+          <span data-i18n="closeBtn">Fechar</span> <span class="font-mono text-[10px] text-muted">ESC</span>
         </button>
       </div>
       <div class="bg-stone-900 flex items-center justify-center">
@@ -252,109 +262,272 @@
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 transition-all duration-200 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg">
-    Copied to clipboard
+    Copiado
   </div>
 
   <script>
-    // Single typed-style editorial data source driving both cards and detail routes
-    const PROJECTS = [
-      {
-        slug: 'edge-storage-tiering',
-        title: 'Adaptive Edge Storage Tiering',
-        summary: 'Autonomous edge storage lifecycle management replacing static FIFO/LRU eviction with multi-factor utility scoring and lightweight local sequence inference.',
-        role: 'Systems & ML Engineering',
-        timeframe: 'Active R&D',
-        categories: ['Systems & Infrastructure'],
-        technologies: ['Rust', 'Python', 'PyTorch', 'Edge ML & Quantization', 'Systems Programming', 'Container Isolation'],
-        coverImage: './assets/images/edge-storage-tiering.jpg',
-        coverAlt: 'Editorial illustration of three floating translucent storage tiers shifting from warm amber hot data to cyan compressed tier and charcoal cold archive',
-        status: 'active',
-        statusLabel: 'Active R&D',
-        links: {
-          sourceLabel: 'Internal R&D · Non-public',
-          profileUrl: 'https://github.com/ysIo-plt-eng',
-        },
-        attribution: {
-          personal: 'Utility scoring formulation, low-overhead Rust daemon design, quantized sequence-modeling pipeline, and isolated container deployment.',
-          collaborators: 'Independent R&D under YiStudio.',
-          thirdParty: 'Core stack: Rust, Python, PyTorch, quantized edge inference, and rootless Linux containers.',
-        },
-        architectureSteps: [
-          { label: '01 · Multi-Factor Utility Scoring', detail: 'Evaluates stored artifacts using access frequency, recency decay, footprint, and real-time disk pressure.' },
-          { label: '02 · Lightweight Sequence Inference', detail: 'Processes rolling temporal access windows and path context through a compact, quantized edge model.' },
-          { label: '03 · Low-Jitter Background Execution', detail: 'Operates under strict CPU and memory ceilings with atomic compression and non-negotiable retention safeguards.' },
-        ],
-        caseStudy: {
-          problem: 'Industrial and edge appliances fill local storage rapidly, yet static FIFO or LRU cleanup evicts critical diagnostic logs alongside routine telemetry and can starve latency-sensitive workloads.',
-          contribution: 'Designed and implemented a low-overhead Rust storage daemon paired with hard retention safeguards, atomic compression, and a quantized sequence-modeling pipeline in an air-gapped container setup.',
-          outcome: 'Core lifecycle engine, tiered thresholds, and automated unit verification are running locally; model quantization and artifact evaluation are in active iteration.',
-          learnings: 'Pairing a deterministic heuristic fallback and hard retention overrides with local ML inference prevents model uncertainty from ever pruning protected operational data.',
-        },
+    const EMAIL_ADDRESS = 'hyukio.yama@gmail.com';
+
+    const I18N = {
+      pt: {
+        htmlLang: 'pt-BR',
+        pageTitle: 'Henrique Yukio — Desenvolvedor de Software · Pesquisa & Design de Sistemas',
+        skipLink: 'Ir para o conteúdo principal',
+        navWork: 'Trilhas & Notas',
+        navAbout: 'Filosofia',
+        navContact: 'Contato',
+        heroBadge: 'Henrique Yukio · Desenvolvimento de Software, Pesquisa e Design de Sistemas',
+        heroHeadline: 'Engenharia de sistemas que cabem no seu bolso.',
+        heroBio: 'Sou <strong class="font-semibold text-ink">Henrique Yukio</strong> — desenvolvedor de software focado em pesquisa e design de sistemas. O propósito deste portal é socializar conhecimento e democratizar o acesso à informação técnica, um direito de todos. Engenharia avançada não precisa depender de infraestrutura inacessível: aqui exploramos ideias de ponta de forma direta, prática e sem barreiras.',
+        heroPrimaryCta: 'Explorar trilhas',
+        heroSecondaryCta: 'Contato & discussões',
+        workEyebrow: 'Pesquisa e Desenvolvimento : Software Design',
+        workHeading: 'Caderno técnico & trilhas',
+        aboutEyebrow: 'Filosofia do Portal',
+        aboutHeading: 'Notas de bancada, sem caixa-preta.',
+        aboutBody: 'Compartilho decisões de arquitetura, gargalos reais e soluções enxutas que funcionam em hardware comum — separando o que já roda em produção do que ainda está em experimento.',
+        pillar1Title: 'Design sob restrições',
+        pillar1Body: 'Projetar explicitamente para tetos de hardware, orçamento de latência e reprodutibilidade em vez de assumir nuvem ilimitada.',
+        pillar2Title: 'Conhecimento aberto',
+        pillar2Body: 'Ideias de ponta explicadas de forma direta e prática, democratizando fundamentos de sistemas sem barreiras artificiais.',
+        pillar3Title: 'Escopo honesto',
+        pillar3Body: 'Cada trilha sinaliza seu estágio real — Em Produção, P&D Ativo ou Pesquisa — mantendo sigilo sobre repositórios internos.',
+        contactEyebrow: 'Contato & Disponibilidade',
+        contactHeading: 'Aberto a discussões técnicas, desenvolvimento comissionado (sob demanda) e contratação para vagas remotas.',
+        contactBody: 'Envie um e-mail para trocar ideias sobre alguma nota técnica, encomendar soluções sob medida ou conversar sobre oportunidades em engenharia de software e sistemas.',
+        copyBtn: 'Copiar',
+        copiedToast: 'E-mail copiado: hyukio.yama@gmail.com',
+        footerLeft: 'Portal estático no GitHub Pages (sem rastreamento, sem backend).',
+        backToTop: 'Voltar ao topo ↑',
+        closeBtn: 'Fechar',
+        allCategory: 'Todas',
+        readNote: 'Ler nota técnica',
+        discussEmail: 'Discutir esta nota por e-mail',
+        backToTracks: 'Voltar para todas as trilhas',
+        focusLabel: 'Foco',
+        maturityLabel: 'Estágio',
+        scopeLabel: 'Escopo',
+        scopeValue: 'Pesquisa & P&D Privado (especificações sob sigilo)',
+        stackLabel: 'Stack em Destaque',
+        topicsLabel: 'Tópicos da Nota',
+        discussionHookLabel: 'Gancho para Discussão',
+        inspectPreview: 'Ampliar ilustração ⤢',
+        coverCaption: 'Ilustração conceitual da editoria. Clique para ampliar.',
+        prevTrack: '← Trilha anterior',
+        nextTrack: 'Próxima trilha →',
+        filterStatus: (count, cat) => `Exibindo ${count} ${count === 1 ? 'trilha' : 'trilhas'} em ${cat}.`,
       },
+      en: {
+        htmlLang: 'en',
+        pageTitle: 'Henrique Yukio — Software Developer · Systems Research & Design',
+        skipLink: 'Skip to main content',
+        navWork: 'Tracks & Notes',
+        navAbout: 'Philosophy',
+        navContact: 'Contact',
+        heroBadge: 'Henrique Yukio · Software Development, Systems Research & Design',
+        heroHeadline: 'Systems engineering that fits in your pocket.',
+        heroBio: 'I’m <strong class="font-semibold text-ink">Henrique Yukio</strong> — a software developer focused on systems research and design. This portal exists to share technical knowledge and democratize access to quality engineering information, a right for everyone. Advanced systems don’t require inaccessible infrastructure: here we explore frontier ideas in a direct, practical, and open way.',
+        heroPrimaryCta: 'Explore tracks',
+        heroSecondaryCta: 'Contact & discussions',
+        workEyebrow: 'Research & Development : Software Design',
+        workHeading: 'Engineering notebook & tracks',
+        aboutEyebrow: 'Portal Philosophy',
+        aboutHeading: 'Bench notes, no black boxes.',
+        aboutBody: 'Sharing architectural decisions, real bottlenecks, and lean solutions built for everyday hardware — clearly separating production-tested work from active experiments.',
+        pillar1Title: 'Constraint-first design',
+        pillar1Body: 'Designing explicitly for hardware ceilings, latency budgets, and reproducibility instead of assuming unlimited cloud compute.',
+        pillar2Title: 'Open knowledge',
+        pillar2Body: 'Frontier systems concepts explained directly and practically, democratizing engineering fundamentals without artificial barriers.',
+        pillar3Title: 'Honest scope',
+        pillar3Body: 'Every track signals its real stage — Production-Verified, Active R&D, or Conceptual Research — while keeping internal specs private.',
+        contactEyebrow: 'Contact & Availability',
+        contactHeading: 'Open to technical discussions, commissioned software development, and remote engineering roles.',
+        contactBody: 'Reach out by email to discuss a bench note, commission custom systems work, or explore remote software and systems engineering roles.',
+        copyBtn: 'Copy',
+        copiedToast: 'Email copied: hyukio.yama@gmail.com',
+        footerLeft: 'Static-first GitHub Pages portal (no tracking, no backend).',
+        backToTop: 'Back to top ↑',
+        closeBtn: 'Close',
+        allCategory: 'All',
+        readNote: 'Read bench note',
+        discussEmail: 'Discuss this note via email',
+        backToTracks: 'Back to all tracks',
+        focusLabel: 'Focus',
+        maturityLabel: 'Stage',
+        scopeLabel: 'Scope',
+        scopeValue: 'Private R&D (proprietary specs occluded)',
+        stackLabel: 'Featured Stack',
+        topicsLabel: 'Note Topics',
+        discussionHookLabel: 'Discussion Hook',
+        inspectPreview: 'Inspect illustration ⤢',
+        coverCaption: 'Conceptual editorial illustration. Click to enlarge.',
+        prevTrack: '← Previous track',
+        nextTrack: 'Next track →',
+        filterStatus: (count, cat) => `Showing ${count} ${count === 1 ? 'track' : 'tracks'} in ${cat}.`,
+      },
+    };
+
+    const TRACKS = [
       {
-        slug: 'local-agent-orchestration',
-        title: 'Constrained Local Agent Orchestration',
-        summary: 'Multi-tenant local AI orchestration on consumer hardware using time-division context scheduling and an observable filesystem-backed state bus.',
-        role: 'Systems Architecture & Orchestration',
-        timeframe: 'Production-Verified',
-        categories: ['Edge AI & Security'],
-        technologies: ['Python', 'Local LLM Orchestration', 'Distributed Scheduling', 'PostgreSQL', 'Container Isolation', 'Systems Security'],
-        coverImage: './assets/images/local-agent-orchestrator.jpg',
-        coverAlt: 'Editorial illustration of concentric violet and teal light pulses cycling through a dark anodized compute core representing time-division multiplexing',
+        slug: 'operacoes-agentes-locais',
+        isSlot: false,
         status: 'live',
-        statusLabel: 'Production-Verified',
-        links: {
-          sourceLabel: 'Internal R&D · Non-public',
-          profileUrl: 'https://github.com/ysIo-plt-eng',
+        coverImage: './assets/images/local-agent-orchestrator.jpg',
+        pt: {
+          title: 'Operações com Agentes Locais',
+          subtitle: 'Orquestração autônoma em hardware doméstico sob limites rígidos de VRAM e CPU',
+          category: 'Edge AI & Arquitetura',
+          statusLabel: 'Em Produção',
+          updatedAt: 'Atualizado em Dez 2026',
+          readTime: '4 min de leitura',
+          summary: 'Como orquestrar múltiplos agentes autônomos de IA em uma única GPU doméstica sem estourar a VRAM ou depender de APIs caras na nuvem — usando divisão de tempo e um barramento de estado transparente direto no sistema de arquivos.',
+          technologies: ['Python', 'LLMs Locais', 'Escalonamento por Tempo', 'PostgreSQL', 'Segurança de Contêineres'],
+          coverAlt: 'Ilustração editorial de pulsos concêntricos em violeta e teal circulando por um núcleo computacional escuro',
+          topics: [
+            { label: '01 · Multiplexação sob Teto Térmico', detail: 'Multiplexação de contextos de LLM sob limites rígidos de memória e temperatura.' },
+            { label: '02 · Máquina de Estados Auditável', detail: 'Máquina de estados via diretórios auditáveis em vez de filas opacas em memória.' },
+            { label: '03 · Isolamento & Sincronização', detail: 'Isolamento de contêineres com digests fixados e sincronização autenticada entre pares.' },
+          ],
+          hook: 'Até onde vai o desempenho de máquinas de estado baseadas em sistema de arquivos antes de exigir um log transacional dedicado?',
+          mailSubject: 'Discussão Técnica: Operações com Agentes Locais',
         },
-        attribution: {
-          personal: 'Time-division scheduling model, filesystem-backed state protocol, core orchestrator, authenticated peer synchronization, and hardened container packaging.',
-          collaborators: 'Built under YiStudio.',
-          thirdParty: 'Core stack: Python, local LLM runtimes, PostgreSQL, and hardened Linux containers.',
-        },
-        architectureSteps: [
-          { label: '01 · Filesystem-Backed State Bus', detail: 'Decouples agent tasks into observable directory states with isolated shadow outputs for full auditability.' },
-          { label: '02 · Time-Division Context Scheduler', detail: 'Multiplexes local LLM contexts across a single consumer GPU under bounded CPU and thermal ceilings.' },
-          { label: '03 · Hardened Mesh & Supply Chain', detail: 'Cryptographically authenticated peer sync, pinned container digests, and strict workspace privacy boundaries.' },
-        ],
-        caseStudy: {
-          problem: 'Running multiple autonomous AI agents concurrently on consumer hardware triggers VRAM exhaustion and thermal throttling, while cloud GPU fleets inflate recurring costs and expose local data.',
-          contribution: 'Engineered a time-division scheduler and filesystem-state architecture, remediated container base vulnerabilities via pinned image digests, enforced build-time privacy boundaries, and built an authenticated peer synchronization layer.',
-          outcome: 'Sustaining steady multi-agent throughput in local production under bounded CPU and thermal ceilings with burst GPU utilization and zero critical vulnerabilities in production images.',
-          learnings: 'Treating the filesystem as a transparent state bus makes autonomous local workflows dramatically easier to inspect, recover, and debug than opaque in-memory queues.',
+        en: {
+          title: 'Local Agent Operations',
+          subtitle: 'Autonomous orchestration on consumer hardware under strict VRAM and CPU ceilings',
+          category: 'Edge AI & Architecture',
+          statusLabel: 'Production-Verified',
+          updatedAt: 'Updated Dec 2026',
+          readTime: '4 min read',
+          summary: 'How to orchestrate multiple autonomous AI agents on a single consumer GPU without exhausting VRAM or relying on costly cloud APIs — using time-division scheduling and a transparent filesystem-backed state bus.',
+          technologies: ['Python', 'Local LLMs', 'Time-Division Scheduling', 'PostgreSQL', 'Container Security'],
+          coverAlt: 'Editorial illustration of concentric violet and teal light pulses cycling through a dark anodized compute core',
+          topics: [
+            { label: '01 · Thermal-Bounded Multiplexing', detail: 'Multiplexing LLM contexts under strict memory and thermal ceilings.' },
+            { label: '02 · Auditable Filesystem State', detail: 'Directory-based state machine for full observability instead of opaque in-memory queues.' },
+            { label: '03 · Isolation & Peer Sync', detail: 'Container isolation with pinned digests and cryptographically authenticated peer synchronization.' },
+          ],
+          hook: 'How far can filesystem-backed state machines scale before requiring a dedicated transactional write-ahead log?',
+          mailSubject: 'Technical Discussion: Local Agent Operations',
         },
       },
       {
-        slug: 'carbon-aware-compute',
-        title: 'Carbon-Aware Ephemeral Compute',
-        summary: 'GreenOps execution model pairing ephemeral cloud instance spatial arbitrage with carbon-intensity pricing and automated preemption checkpointing.',
-        role: 'Distributed Systems & Go Research',
-        timeframe: 'Conceptual Research',
-        categories: ['Systems & Infrastructure'],
-        technologies: ['Go', 'Cloud & GreenOps', 'Fault-Tolerant Checkpointing', 'PostgreSQL', 'Distributed Scheduling'],
-        coverImage: './assets/images/carbon-compute-scheduler.jpg',
-        coverAlt: 'Editorial illustration of wind turbines and glowing cloud server racks connected by emerald topographic energy contour lines at twilight',
+        slug: 'processamento-local-passivo',
+        isSlot: false,
+        status: 'active',
+        coverImage: './assets/images/edge-storage-tiering.jpg',
+        pt: {
+          title: 'Processamento Local Passivo de Alto Rendimento',
+          subtitle: 'Autogerenciamento e processamento administrativo performático em segundo plano',
+          category: 'Sistemas & Rust',
+          statusLabel: 'P&D Ativo',
+          updatedAt: 'Atualizado em Dez 2026',
+          readTime: '5 min de leitura',
+          summary: 'Construindo daemons silenciosos de baixo overhead que gerenciam armazenamento, compressão e rotinas administrativas localmente sem roubar desempenho das tarefas principais — unindo regras determinísticas e modelos quantizados leves.',
+          technologies: ['Rust', 'Python', 'PyTorch', 'Quantização', 'Daemons Linux'],
+          coverAlt: 'Ilustração editorial de três camadas translúcidas de armazenamento variando de âmbar quente a ciano e carvão',
+          topics: [
+            { label: '01 · Pontuação Multifatorial', detail: 'Substituição de limpezas estáticas (FIFO/LRU) por pontuação multifatorial de utilidade.' },
+            { label: '02 · Execução em Segundo Plano', detail: 'Execução em segundo plano com teto estrito de CPU/RAM e compressão atômica.' },
+            { label: '03 · Inferência + Regras Rígidas', detail: 'Combinação de inferência local quantizada com regras rígidas de retenção para nunca descartar dados críticos.' },
+          ],
+          hook: 'Como calibrar a frequência de análise em segundo plano quando o sistema sofre rajadas súbitas de escrita em disco?',
+          mailSubject: 'Discussão Técnica: Processamento Local Passivo de Alto Rendimento',
+        },
+        en: {
+          title: 'Passive High-Throughput Local Processing',
+          subtitle: 'Self-management and high-performance background administrative processing',
+          category: 'Systems & Rust',
+          statusLabel: 'Active R&D',
+          updatedAt: 'Updated Dec 2026',
+          readTime: '5 min read',
+          summary: 'Building quiet, low-overhead daemons that manage storage, compression, and administrative routines locally without starving foreground workloads — combining deterministic rules with lightweight quantized models.',
+          technologies: ['Rust', 'Python', 'PyTorch', 'Quantization', 'Linux Daemons'],
+          coverAlt: 'Editorial illustration of three floating translucent storage tiers shifting from warm amber to cyan and charcoal',
+          topics: [
+            { label: '01 · Multi-Factor Utility Scoring', detail: 'Replacing static FIFO/LRU eviction with multi-factor utility scoring.' },
+            { label: '02 · Bounded Background Execution', detail: 'Background execution under strict CPU/RAM ceilings with atomic compression.' },
+            { label: '03 · Quantized Inference + Guardrails', detail: 'Pairing compact quantized inference with hard retention overrides so critical data is never pruned.' },
+          ],
+          hook: 'How should background analysis cadence be calibrated when the host experiences sudden burst disk-write pressure?',
+          mailSubject: 'Technical Discussion: Passive High-Throughput Local Processing',
+        },
+      },
+      {
+        slug: 'servicos-web-hooks-inteligentes',
+        isSlot: false,
         status: 'concept',
-        statusLabel: 'Conceptual Research',
-        links: {
-          sourceLabel: 'Internal R&D · Non-public',
-          profileUrl: 'https://github.com/hyukiody',
+        coverImage: './assets/images/carbon-compute-scheduler.jpg',
+        pt: {
+          title: 'Serviços Web & Hooks Inteligentes',
+          subtitle: 'Automação orientada a eventos, escuta de metadados e resiliência em nuvem',
+          category: 'Go & Sistemas Distribuídos',
+          statusLabel: 'Pesquisa & Arquitetura',
+          updatedAt: 'Atualizado em Dez 2026',
+          readTime: '4 min de leitura',
+          summary: 'Arquiteturas reativas em Go que monitoram sinais de infraestrutura, custo computacional e intensidade de carbono em tempo real, disparando hooks de salvamento automático e migração antes que instâncias efêmeras sejam encerradas.',
+          technologies: ['Go', 'Webhooks & Eventos', 'Checkpointing', 'PostgreSQL', 'GreenOps / FinOps'],
+          coverAlt: 'Ilustração editorial de turbinas eólicas e racks de servidores conectados por linhas topográficas em esmeralda',
+          topics: [
+            { label: '01 · Escuta Local de Metadados', detail: 'Escuta local de metadados de instância (polling de baixa latência) independente da API central da nuvem.' },
+            { label: '02 · Checkpoints Verificados', detail: 'Checkpoints verificados por integridade para preservar estado em janelas curtas de preempção.' },
+            { label: '03 · Roteamento Custo × Carbono', detail: 'Roteamento inteligente de cargas combinando custo financeiro e impacto energético regional.' },
+          ],
+          hook: 'Qual a melhor estratégia de fatiamento de estado (checkpoint chunking) para garantir salvamento completo em menos de 60 segundos?',
+          mailSubject: 'Discussão Técnica: Serviços Web & Hooks Inteligentes',
         },
-        attribution: {
-          personal: 'System architecture, preemption-watcher and checkpointing design, emission-comparison model, and multi-tenant carbon ledger schema.',
-          collaborators: 'Independent systems research.',
-          thirdParty: 'Core stack: Go, ephemeral cloud compute APIs, object storage, PostgreSQL, and the Software Carbon Intensity (SCI) specification.',
+        en: {
+          title: 'Web Services & Smart Hooks',
+          subtitle: 'Event-driven automation, metadata polling, and cloud resilience',
+          category: 'Go & Distributed Systems',
+          statusLabel: 'Conceptual Research',
+          updatedAt: 'Updated Dec 2026',
+          readTime: '4 min read',
+          summary: 'Reactive Go architectures that monitor infrastructure signals, compute pricing, and regional carbon intensity in real time, triggering automated checkpoint hooks and workload migration before ephemeral instances terminate.',
+          technologies: ['Go', 'Webhooks & Events', 'Checkpointing', 'PostgreSQL', 'GreenOps / FinOps'],
+          coverAlt: 'Editorial illustration of wind turbines and server racks connected by emerald topographic energy contours',
+          topics: [
+            { label: '01 · Low-Latency Metadata Polling', detail: 'Local instance metadata polling independent of central cloud control-plane API latency.' },
+            { label: '02 · Integrity-Verified Checkpoints', detail: 'Checkpointing with strict integrity validation to preserve state across short preemption windows.' },
+            { label: '03 · Cost × Carbon Routing', detail: 'Intelligent workload routing combining spot compute pricing and regional grid carbon intensity.' },
+          ],
+          hook: 'What checkpoint chunking strategy best guarantees full state persistence within a sub-60-second evacuation window?',
+          mailSubject: 'Technical Discussion: Web Services & Smart Hooks',
         },
-        architectureSteps: [
-          { label: '01 · Spatial Region Arbitrage', detail: 'Evaluates ephemeral compute pricing alongside regional carbon-intensity shadow costs across candidate regions.' },
-          { label: '02 · Preemption Eviction Guard', detail: 'Polls local instance metadata for reclamation signals and uploads integrity-verified checkpoints to object storage before termination.' },
-          { label: '03 · Temporal Carbon Ledger', detail: 'Tracks estimated emissions avoided across workloads in a multi-tenant relational ledger for visibility.' },
-        ],
-        caseStudy: {
-          problem: 'Ephemeral cloud instances cut compute bills significantly, but short reclamation notices threaten stateful jobs—and price-only bidding ignores high-carbon regional power grids.',
-          contribution: 'Designed a Go architecture combining a fast local reclamation watcher, versioned object-storage checkpoint validation, amortized token management, and a relational emission-comparison ledger.',
-          outcome: 'Completed the architectural blueprint, concurrency contracts, and database schema with an initial Go telemetry module drafted.',
-          learnings: 'Polling local instance metadata removes external control-plane dependencies during the critical evacuation window, keeping shutdown reliability independent of cloud API latency.',
+      },
+      {
+        slug: 'proxima-frente-pesquisa',
+        isSlot: true,
+        status: 'roadmap',
+        coverImage: null,
+        pt: {
+          title: 'Em Construção · Novas Notas de Engenharia',
+          subtitle: 'Slot expansível para novos experimentos e publicações contínuas',
+          category: 'Pesquisa Aberta',
+          statusLabel: 'Em Breve',
+          updatedAt: 'Caderno vivo',
+          readTime: 'Slot aberto',
+          summary: 'Espaço reservado para os próximos experimentos em design de sistemas, ferramentas de linha de comando, protocolos leves e estudos de caso publicados continuamente neste portal.',
+          technologies: ['Design de Sistemas', 'Ferramentas CLI', 'Protocolos Leves'],
+          coverAlt: '',
+          topics: [],
+          hook: 'Tem algum gargalo de infraestrutura ou ideia de arquitetura que gostaria de ver explorada aqui?',
+          mailSubject: 'Sugestão de Pauta / Discussão Técnica',
+          slotCta: 'Sugerir tema ou iniciar conversa →',
+        },
+        en: {
+          title: 'Upcoming · New Engineering Notes',
+          subtitle: 'Expandable slot for upcoming experiments and continuous notes',
+          category: 'Open Research',
+          statusLabel: 'Roadmap',
+          updatedAt: 'Living notebook',
+          readTime: 'Open slot',
+          summary: 'Reserved space for upcoming experiments in systems design, CLI tooling, lightweight protocols, and field notes published continuously on this portal.',
+          technologies: ['Systems Design', 'CLI Tooling', 'Lightweight Protocols'],
+          coverAlt: '',
+          topics: [],
+          hook: 'Have an infrastructure bottleneck or architectural idea you would like to see explored here?',
+          mailSubject: 'Topic Suggestion / Technical Discussion',
+          slotCta: 'Suggest a topic or start a conversation →',
         },
       },
     ];
@@ -363,10 +536,23 @@
       live: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       active: 'bg-blue-50 text-blue-800 border-blue-200',
       concept: 'bg-amber-50 text-amber-800 border-amber-200',
+      roadmap: 'bg-stone-100 text-stone-700 border-stone-300',
     };
 
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'en' || q === 'pt') return q;
+      try {
+        const saved = localStorage.getItem('showcase_lang');
+        if (saved === 'en' || saved === 'pt') return saved;
+      } catch {}
+      return 'pt';
+    }
+
     const state = {
-      activeCategory: 'All',
+      lang: detectInitialLang(),
+      activeCategory: 'ALL',
       currentSlug: null,
     };
 
@@ -387,6 +573,10 @@
     let toastTimer = null;
     let lastFocusedEl = null;
 
+    function t(key) {
+      return I18N[state.lang][key];
+    }
+
     function showToast(message) {
       toastEl.textContent = message;
       toastEl.classList.remove('opacity-0', 'translate-y-2');
@@ -398,12 +588,53 @@
       }, 2400);
     }
 
+    function applyStaticTranslations() {
+      const dict = I18N[state.lang];
+      document.documentElement.lang = dict.htmlLang;
+      document.getElementById('skip-link').textContent = dict.skipLink;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] === undefined) return;
+        if (key === 'heroBio') {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const btnLang = btn.getAttribute('data-lang-btn');
+        const active = btnLang === state.lang;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-full bg-ink text-white font-semibold transition-colors'
+          : 'px-2.5 py-1 rounded-full text-muted hover:text-ink transition-colors';
+      });
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'pt' && lang !== 'en') return;
+      state.lang = lang;
+      state.activeCategory = 'ALL';
+      try {
+        localStorage.setItem('showcase_lang', lang);
+      } catch {}
+      applyStaticTranslations();
+      renderFilters();
+      renderTrackGrid();
+      if (state.currentSlug !== null) {
+        renderTrackDetail(state.currentSlug);
+      } else {
+        document.title = t('pageTitle');
+      }
+    }
+
     function getCategories() {
-      const counts = { All: PROJECTS.length };
-      PROJECTS.forEach((p) => {
-        p.categories.forEach((cat) => {
-          counts[cat] = (counts[cat] || 0) + 1;
-        });
+      const counts = { ALL: TRACKS.length };
+      TRACKS.forEach((item) => {
+        const cat = item[state.lang].category;
+        counts[cat] = (counts[cat] || 0) + 1;
       });
       return Object.entries(counts);
     }
@@ -413,6 +644,7 @@
       categoryFiltersEl.innerHTML = categories
         .map(([cat, count]) => {
           const isActive = state.activeCategory === cat;
+          const label = cat === 'ALL' ? t('allCategory') : cat;
           const classes = isActive
             ? 'bg-ink text-white border-ink'
             : 'bg-white text-muted border-hairline hover:border-stone-400 hover:text-ink';
@@ -423,7 +655,7 @@
               aria-pressed="${isActive}"
               class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${classes}"
             >
-              ${cat} <span class="opacity-70 ml-0.5">${count}</span>
+              ${label} <span class="opacity-70 ml-0.5">${count}</span>
             </button>
           `;
         })
@@ -433,59 +665,100 @@
         btn.addEventListener('click', () => {
           state.activeCategory = btn.getAttribute('data-category');
           renderFilters();
-          renderProjectGrid();
+          renderTrackGrid();
         });
       });
     }
 
-    function renderProjectGrid() {
-      const filtered =
-        state.activeCategory === 'All'
-          ? PROJECTS
-          : PROJECTS.filter((p) => p.categories.includes(state.activeCategory));
+    function buildMailto(subject) {
+      return `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}`;
+    }
 
-      filterStatusEl.textContent = `Showing ${filtered.length} work track${filtered.length === 1 ? '' : 's'} in ${state.activeCategory}.`;
+    function renderTrackGrid() {
+      const filtered =
+        state.activeCategory === 'ALL'
+          ? TRACKS
+          : TRACKS.filter((item) => item[state.lang].category === state.activeCategory);
+
+      const catLabel = state.activeCategory === 'ALL' ? t('allCategory') : state.activeCategory;
+      filterStatusEl.textContent = I18N[state.lang].filterStatus(filtered.length, catLabel);
 
       projectGridEl.innerHTML = filtered
-        .map((project) => {
-          const badgeClass = STATUS_STYLES[project.status] || STATUS_STYLES.active;
-          const topTags = project.technologies.slice(0, 4);
+        .map((track) => {
+          const loc = track[state.lang];
+          const badgeClass = STATUS_STYLES[track.status] || STATUS_STYLES.active;
+          const mailHref = buildMailto(loc.mailSubject);
+
+          if (track.isSlot) {
+            return `
+              <article class="bg-stone-50/70 border border-dashed border-stone-300 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${badgeClass}">
+                      ${loc.statusLabel}
+                    </span>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-muted">${loc.category}</span>
+                  </div>
+
+                  <h3 class="text-xl font-semibold tracking-tight text-ink mb-2">
+                    ${loc.title}
+                  </h3>
+
+                  <p class="text-sm text-muted leading-relaxed mb-5">
+                    ${loc.summary}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-5">
+                    ${loc.technologies
+                      .map((tech) => `<span class="px-2 py-0.5 rounded-md bg-white border border-hairline text-stone-700 font-mono text-[11px]">${tech}</span>`)
+                      .join('')}
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-dashed border-stone-300 flex items-center justify-between gap-3 text-xs font-medium">
+                  <span class="text-muted font-mono text-[11px]">${loc.updatedAt}</span>
+                  <a href="${mailHref}" class="inline-flex items-center gap-1 text-ink hover:text-blue-700 transition-colors">
+                    ${loc.slotCta}
+                  </a>
+                </div>
+              </article>
+            `;
+          }
+
           return `
             <article class="project-card group bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col hover:border-stone-400 hover:shadow-sm transition-all">
-              <a href="#/tracks/${project.slug}" class="block relative aspect-[4/3] overflow-hidden bg-stone-100 border-b border-hairline">
+              <a href="#/tracks/${track.slug}" class="block relative aspect-[16/10] overflow-hidden bg-stone-100 border-b border-hairline">
                 <img
-                  src="${project.coverImage}"
-                  alt="${project.coverAlt}"
+                  src="${track.coverImage}"
+                  alt="${loc.coverAlt}"
                   loading="lazy"
                   class="card-img w-full h-full object-cover"
                 />
                 <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border backdrop-blur-sm ${badgeClass}">
-                  ${project.statusLabel}
+                  ${loc.statusLabel}
                 </span>
               </a>
 
-              <div class="p-5 flex-1 flex flex-col">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-muted">${project.categories[0]}</span>
-                  <span class="text-[11px] text-muted">${project.timeframe.split('·')[0].trim()}</span>
+              <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px] text-muted">
+                  <span class="font-mono uppercase tracking-wider">${loc.category}</span>
+                  <span class="font-mono">${loc.updatedAt} · ${loc.readTime}</span>
                 </div>
 
-                <h3 class="text-lg font-semibold tracking-tight text-ink mb-2">
-                  <a href="#/tracks/${project.slug}" class="hover:underline decoration-stone-400 underline-offset-4">
-                    ${project.title}
+                <h3 class="text-xl font-semibold tracking-tight text-ink mb-1.5">
+                  <a href="#/tracks/${track.slug}" class="hover:underline decoration-stone-400 underline-offset-4">
+                    ${loc.title}
                   </a>
                 </h3>
 
-                <p class="text-sm text-muted leading-relaxed mb-3 flex-1">
-                  ${project.summary}
-                </p>
+                ${loc.subtitle ? `<p class="text-xs font-medium text-stone-600 mb-3">${loc.subtitle}</p>` : ''}
 
-                <p class="text-xs text-stone-600 mb-3.5">
-                  <span class="font-medium text-ink">Role:</span> ${project.role}
+                <p class="text-sm text-muted leading-relaxed mb-4 flex-1">
+                  ${loc.summary}
                 </p>
 
                 <div class="flex flex-wrap gap-1.5 mb-4">
-                  ${topTags
+                  ${loc.technologies
                     .map(
                       (tech) =>
                         `<span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-mono text-[11px]">${tech}</span>`
@@ -493,12 +766,12 @@
                     .join('')}
                 </div>
 
-                <div class="pt-3.5 border-t border-hairline flex items-center justify-between gap-2 text-xs font-medium">
-                  <a href="#/tracks/${project.slug}" class="inline-flex items-center gap-1 text-ink hover:text-blue-700 transition-colors">
-                    Explore track <span aria-hidden="true">→</span>
+                <div class="pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+                  <a href="#/tracks/${track.slug}" class="inline-flex items-center gap-1 text-ink hover:text-blue-700 transition-colors">
+                    ${t('readNote')} <span aria-hidden="true">→</span>
                   </a>
-                  <a href="${project.links.profileUrl}" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink transition-colors" aria-label="View GitHub profile for ${project.title}">
-                    GitHub ↗
+                  <a href="${mailHref}" class="text-muted hover:text-ink transition-colors">
+                    ${t('discussEmail')} ↗
                   </a>
                 </div>
               </div>
@@ -527,170 +800,134 @@
       }
     }
 
-    function renderProjectDetail(slug) {
-      const idx = PROJECTS.findIndex((p) => p.slug === slug);
+    function renderTrackDetail(slug) {
+      const publishedTracks = TRACKS.filter((item) => !item.isSlot);
+      const idx = publishedTracks.findIndex((p) => p.slug === slug);
       if (idx === -1) {
         window.location.hash = '#/';
         return;
       }
 
-      const project = PROJECTS[idx];
-      const prevProject = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
-      const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
-      const badgeClass = STATUS_STYLES[project.status] || STATUS_STYLES.active;
+      const track = publishedTracks[idx];
+      const loc = track[state.lang];
+      const prevTrack = publishedTracks[(idx - 1 + publishedTracks.length) % publishedTracks.length];
+      const nextTrack = publishedTracks[(idx + 1) % publishedTracks.length];
+      const badgeClass = STATUS_STYLES[track.status] || STATUS_STYLES.active;
+      const mailHref = buildMailto(loc.mailSubject);
 
-      document.title = `${project.title} — Henrique Yamaguti`;
+      document.title = `${loc.title} — Henrique Yukio`;
 
       detailView.innerHTML = `
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
           <a href="#/" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink transition-colors">
-            <span aria-hidden="true">←</span> Back to all tracks
+            <span aria-hidden="true">←</span> ${t('backToTracks')}
           </a>
-          <span class="font-mono text-xs text-muted">/tracks/${project.slug}</span>
+          <span class="font-mono text-xs text-muted">${loc.updatedAt} · ${loc.readTime}</span>
         </div>
 
         <header class="mb-8">
           <div class="flex flex-wrap items-center gap-2.5 mb-3">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeClass}">
-              ${project.statusLabel}
+              ${loc.statusLabel}
             </span>
-            <span class="font-mono text-xs uppercase tracking-wider text-muted">${project.categories.join(' · ')}</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-muted">${loc.category}</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-4">
-            ${project.title}
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
+            ${loc.title}
           </h1>
+          ${loc.subtitle ? `<p class="text-sm sm:text-base font-medium text-stone-600 mb-3">${loc.subtitle}</p>` : ''}
           <p class="text-base sm:text-lg text-muted leading-relaxed">
-            ${project.summary}
+            ${loc.summary}
           </p>
         </header>
 
-        <!-- At a glance -->
-        <section aria-label="Project at a glance" class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Metadata -->
+        <section class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Focus</div>
-            <div class="text-sm font-medium text-ink">${project.role}</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">${t('focusLabel')}</div>
+            <div class="text-sm font-medium text-ink">${loc.category}</div>
           </div>
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Maturity</div>
-            <div class="text-sm font-medium text-ink">${project.timeframe}</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">${t('maturityLabel')}</div>
+            <div class="text-sm font-medium text-ink">${loc.statusLabel}</div>
           </div>
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Validation</div>
-            <div class="text-sm font-medium text-ink">${project.statusLabel}</div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">${t('scopeLabel')}</div>
+            <div class="text-sm font-medium text-ink">${t('scopeValue')}</div>
           </div>
-          <div>
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Scope</div>
-            <a href="${project.links.profileUrl}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-700 hover:underline break-words">
-              ${project.links.sourceLabel} ↗
-            </a>
-          </div>
-          <div class="sm:col-span-2 lg:col-span-4 pt-4 border-t border-hairline">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Core Stack &amp; Domains</div>
+          <div class="sm:col-span-3 pt-4 border-t border-hairline">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">${t('stackLabel')}</div>
             <div class="flex flex-wrap gap-1.5">
-              ${project.technologies
+              ${loc.technologies
                 .map(
-                  (t) =>
-                    `<span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-800 font-mono text-xs">${t}</span>`
+                  (tech) =>
+                    `<span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-800 font-mono text-xs">${tech}</span>`
                 )
                 .join('')}
             </div>
           </div>
         </section>
 
-        <!-- Annotated Preview & Gallery -->
-        <section aria-label="Visual preview and architecture" class="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col">
+        <!-- Illustration & Topics -->
+        <section class="mb-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-6 bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col">
             <button
               type="button"
               id="open-cover-lightbox"
               class="group relative aspect-[4/3] w-full overflow-hidden bg-stone-100 text-left"
-              aria-label="Open enlarged preview of ${project.title}"
+              aria-label="${loc.title}"
             >
-              <img src="${project.coverImage}" alt="${project.coverAlt}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
+              <img src="${track.coverImage}" alt="${loc.coverAlt}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
               <span class="absolute bottom-3 right-3 bg-stone-900/80 text-white text-[11px] font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
-                Inspect preview ⤢
+                ${t('inspectPreview')}
               </span>
             </button>
             <div class="px-4 py-3 text-xs text-muted border-t border-hairline">
-              Illustrative editorial cover representing the system domain. Click image for full-size view.
+              ${t('coverCaption')}
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-5 flex flex-col justify-between">
+          <div class="lg:col-span-6 bg-white border border-hairline rounded-2xl p-5 flex flex-col justify-between">
             <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">Capability Pillars</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">${t('topicsLabel')}</div>
               <ol class="space-y-4">
-                ${project.architectureSteps
+                ${loc.topics
                   .map(
                     (step) => `
                     <li class="border-l-2 border-stone-300 pl-3.5">
                       <div class="font-mono text-xs font-semibold text-ink mb-0.5">${step.label}</div>
-                      <p class="text-xs text-muted leading-relaxed">${step.detail}</p>
+                      <p class="text-xs sm:text-sm text-muted leading-relaxed">${step.detail}</p>
                     </li>
                   `
                   )
                   .join('')}
               </ol>
             </div>
-            <div class="mt-5 pt-3 border-t border-hairline text-[11px] text-muted">
-              Status clarity: ${project.status === 'concept' ? 'Conceptual R&D stage — architecture and modeling.' : project.status === 'live' ? 'Verified in local production operation.' : 'Active ongoing R&D.'}
-            </div>
           </div>
         </section>
 
-        <!-- Focused Case Study Sections -->
-        <section class="space-y-8 mb-10">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-white border border-hairline rounded-2xl p-6">
-              <h2 class="text-base font-semibold text-ink mb-2.5">Domain challenge</h2>
-              <p class="text-sm text-muted leading-relaxed">${project.caseStudy.problem}</p>
-            </div>
-            <div class="bg-white border border-hairline rounded-2xl p-6">
-              <h2 class="text-base font-semibold text-ink mb-2.5">Engineering focus</h2>
-              <p class="text-sm text-muted leading-relaxed">${project.caseStudy.contribution}</p>
-            </div>
+        <!-- Discussion Hook & Email CTA -->
+        <section class="bg-stone-100/80 border border-hairline rounded-2xl p-6 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="max-w-xl">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">${t('discussionHookLabel')}</div>
+            <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">
+              “${loc.hook}”
+            </p>
           </div>
-
-          <div class="bg-white border border-hairline rounded-2xl p-6 space-y-4">
-            <div>
-              <h2 class="text-base font-semibold text-ink mb-2">Verified outcomes</h2>
-              <p class="text-sm text-muted leading-relaxed">${project.caseStudy.outcome}</p>
-            </div>
-            <div class="pt-4 border-t border-hairline">
-              <h3 class="text-sm font-semibold text-ink mb-1.5">Research insight</h3>
-              <p class="text-sm text-muted leading-relaxed">${project.caseStudy.learnings}</p>
-            </div>
-          </div>
-
-          <!-- Attribution & Scope -->
-          <div class="bg-stone-100/70 border border-hairline rounded-2xl p-6">
-            <h2 class="font-mono text-xs uppercase tracking-wider text-muted mb-3">Scope &amp; Stack</h2>
-            <dl class="space-y-2.5 text-xs sm:text-sm">
-              <div class="flex flex-col sm:flex-row sm:gap-2">
-                <dt class="font-semibold text-ink shrink-0">My work:</dt>
-                <dd class="text-muted">${project.attribution.personal}</dd>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:gap-2">
-                <dt class="font-semibold text-ink shrink-0">Team / Institution:</dt>
-                <dd class="text-muted">${project.attribution.collaborators}</dd>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:gap-2">
-                <dt class="font-semibold text-ink shrink-0">Third-party stack:</dt>
-                <dd class="text-muted">${project.attribution.thirdParty}</dd>
-              </div>
-            </dl>
-          </div>
+          <a href="${mailHref}" class="inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-stone-800 px-4 py-2.5 rounded-lg text-xs font-medium transition-colors shrink-0">
+            ${t('discussEmail')} ↗
+          </a>
         </section>
 
         <!-- Previous / Next Navigation -->
-        <nav aria-label="Adjacent projects" class="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="#/projects/${prevProject.slug}" class="group bg-white border border-hairline hover:border-stone-400 rounded-xl p-4 transition-colors">
-            <div class="font-mono text-[11px] text-muted mb-1">← Previous track</div>
-            <div class="text-sm font-semibold text-ink group-hover:text-blue-700 transition-colors">${prevProject.title}</div>
+        <nav aria-label="Navegação entre trilhas" class="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="#/tracks/${prevTrack.slug}" class="group bg-white border border-hairline hover:border-stone-400 rounded-xl p-4 transition-colors">
+            <div class="font-mono text-[11px] text-muted mb-1">${t('prevTrack')}</div>
+            <div class="text-sm font-semibold text-ink group-hover:text-blue-700 transition-colors">${prevTrack[state.lang].title}</div>
           </a>
-          <a href="#/projects/${nextProject.slug}" class="group bg-white border border-hairline hover:border-stone-400 rounded-xl p-4 sm:text-right transition-colors">
-            <div class="font-mono text-[11px] text-muted mb-1">Next track →</div>
-            <div class="text-sm font-semibold text-ink group-hover:text-blue-700 transition-colors">${nextProject.title}</div>
+          <a href="#/tracks/${nextTrack.slug}" class="group bg-white border border-hairline hover:border-stone-400 rounded-xl p-4 sm:text-right transition-colors">
+            <div class="font-mono text-[11px] text-muted mb-1">${t('nextTrack')}</div>
+            <div class="text-sm font-semibold text-ink group-hover:text-blue-700 transition-colors">${nextTrack[state.lang].title}</div>
           </a>
         </nav>
       `;
@@ -698,7 +935,7 @@
       const coverBtn = document.getElementById('open-cover-lightbox');
       if (coverBtn) {
         coverBtn.addEventListener('click', () => {
-          openLightbox(project.coverImage, project.coverAlt, `${project.title} — Domain Preview`);
+          openLightbox(track.coverImage, loc.coverAlt, loc.title);
         });
       }
     }
@@ -712,13 +949,13 @@
         state.currentSlug = slug;
         homeView.classList.add('hidden');
         detailView.classList.remove('hidden');
-        renderProjectDetail(slug);
+        renderTrackDetail(slug);
         window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         state.currentSlug = null;
         detailView.classList.add('hidden');
         homeView.classList.remove('hidden');
-        document.title = 'Henrique Yamaguti — Engineering & Systems Showcase';
+        document.title = t('pageTitle');
 
         if (hash === '#work' || hash === '#about' || hash === '#contact') {
           const target = document.getElementById(hash.slice(1));
@@ -731,7 +968,12 @@
       }
     }
 
-    // Section nav links work cleanly from both Home and Detail views
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang-btn'));
+      });
+    });
+
     document.querySelectorAll('a[data-nav-section]').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -748,25 +990,22 @@
       });
     });
 
-    // Mobile menu toggle
     mobileMenuBtn.addEventListener('click', () => {
       const isHidden = mobileMenu.classList.toggle('hidden');
       mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
     });
 
-    // Copy email with Clipboard API + execCommand fallback
     copyEmailBtn.addEventListener('click', async () => {
-      const email = 'hyukio.yama@gmail.com';
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(email);
+          await navigator.clipboard.writeText(EMAIL_ADDRESS);
         } else {
           throw new Error('Fallback');
         }
-        showToast('Email copied: hyukio.yama@gmail.com');
+        showToast(t('copiedToast'));
       } catch {
         const ta = document.createElement('textarea');
-        ta.value = email;
+        ta.value = EMAIL_ADDRESS;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
@@ -774,31 +1013,29 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Email copied: hyukio.yama@gmail.com');
+          showToast(t('copiedToast'));
         } catch {
-          showToast('Email: hyukio.yama@gmail.com');
+          showToast(EMAIL_ADDRESS);
         }
         document.body.removeChild(ta);
       }
     });
 
-    // Lightbox dismiss handlers
     lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!lightbox.classList.contains('hidden')) {
-          closeLightbox();
-        }
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
       }
     });
 
     // Initialize app
     window.addEventListener('hashchange', handleRoute);
+    applyStaticTranslations();
     renderFilters();
-    renderProjectGrid();
+    renderTrackGrid();
     handleRoute();
   </script>
 </body>
