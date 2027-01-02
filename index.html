@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026-2027 Henrique Yukio -->
+<!-- SPDX-License-Identifier: MIT AND CC-BY-4.0 -->
+<!-- Scope: MIT applies to HTML/CSS/JS structure and code; CC-BY-4.0 applies to original editorial prose. Cover images retain embedded C2PA provenance (see README.md). -->
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henrique Yukio — Caderno de Engenharia &amp; Design de Sistemas</title>
+  <meta name="description"
+    content="Notas técnicas e educacionais de Henrique Yukio sobre agentes locais, processamento passivo em Rust e hooks orientados a eventos em Go, separando comportamento medido, modos de falha e hipóteses em aberto." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='13' font-weight='600'%3EHY%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://hyukiody.github.io/portifolio_showcase/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hyukiody.github.io/portifolio_showcase/" />
+  <meta property="og:title" content="Henrique Yukio — Caderno de Engenharia &amp; Design de Sistemas" />
+  <meta property="og:description"
+    content="Engenharia de sistemas para hardware comum: notas enxutas com escopo explícito, modos de falha e separação entre validado e conceitual." />
+  <meta property="og:image" content="https://hyukiody.github.io/portifolio_showcase/assets/images/og-thumbnail.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Henrique Yukio — Systems Engineering Notebook (PT-BR / EN) with Edge AI, Rust, and Go track previews and Verified, In validation, and Conceptual status pills." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Henrique Yukio — Caderno de Engenharia &amp; Design de Sistemas" />
+  <meta name="twitter:description"
+    content="Engenharia de sistemas para hardware comum: notas enxutas com escopo explícito, modos de falha e separação entre validado e conceitual." />
+  <meta name="twitter:image" content="https://hyukiody.github.io/portifolio_showcase/assets/images/og-thumbnail.jpg" />
+  <meta name="twitter:image:alt" content="Henrique Yukio — Systems Engineering Notebook (PT-BR / EN) preview thumbnail." />
+  <meta name="theme-color" content="#fafaf8" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #fafaf8;
+      color: #141413;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    *:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .card-img {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .card-img {
+      transform: scale(1.03);
+    }
+
+    summary {
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .track-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      .card-img,
+      .project-card,
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .project-card:hover .card-img {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-stone-900 selection:text-white">
+  <a href="#main-content" id="skip-link"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium">
+    Ir para o conteúdo principal
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#/" id="brand-link" class="flex items-center gap-2.5 group min-w-0">
+        <span
+          class="w-8 h-8 rounded-lg bg-ink text-white flex items-center justify-center font-mono text-xs font-semibold tracking-tight shrink-0">HY</span>
+        <span class="font-semibold text-sm sm:text-base tracking-tight truncate">Henrique Yukio</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Navegação principal" class="hidden sm:flex items-center gap-5 text-sm font-medium text-muted">
+        <a href="#work" data-nav-section="work" data-i18n="navWork" class="hover:text-ink transition-colors">Trilhas</a>
+        <a href="#about" data-nav-section="about" data-i18n="navAbout" class="hover:text-ink transition-colors">Método</a>
+        <a href="#contact" data-nav-section="contact" data-i18n="navContact" class="hover:text-ink transition-colors">Contato</a>
+
+        <div role="group" aria-label="Idioma / Language"
+          class="inline-flex items-center rounded-full border border-hairline bg-white p-0.5 text-[11px] font-mono">
+          <button type="button" data-lang-btn="pt" class="px-2.5 py-1 rounded-full transition-colors">PT</button>
+          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-full transition-colors">EN</button>
+        </div>
+
+        <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-ink bg-white border border-hairline hover:border-stone-400 px-3 py-1.5 rounded-full text-xs font-medium transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          GitHub
+        </a>
+      </nav>
+
+      <div class="sm:hidden flex items-center gap-2">
+        <div role="group" aria-label="Idioma / Language"
+          class="inline-flex items-center rounded-full border border-hairline bg-white p-0.5 text-[11px] font-mono">
+          <button type="button" data-lang-btn="pt" class="px-2 py-1 rounded-full transition-colors">PT</button>
+          <button type="button" data-lang-btn="en" class="px-2 py-1 rounded-full transition-colors">EN</button>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          class="inline-flex items-center justify-center p-2 rounded-lg border border-hairline bg-white text-ink"
+          aria-label="Abrir menu de navegação">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-hairline bg-white px-4 py-3 space-y-2">
+      <a href="#work" data-nav-section="work" data-i18n="navWork" class="block py-2 text-sm font-medium text-ink">Trilhas</a>
+      <a href="#about" data-nav-section="about" data-i18n="navAbout" class="block py-2 text-sm font-medium text-ink">Método</a>
+      <a href="#contact" data-nav-section="contact" data-i18n="navContact" class="block py-2 text-sm font-medium text-ink">Contato</a>
+      <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer"
+        class="block py-2 text-sm font-medium text-blue-700">GitHub (@hyukiody) ↗</a>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="main-content" class="flex-1">
+    <!-- HOME VIEW -->
+    <div id="home-view">
+      <!-- Hero -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-16 sm:pb-14">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-hairline text-xs font-medium text-muted mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span data-i18n="heroBadge">Henrique Yukio · Caderno de Engenharia de Sistemas</span>
+          </div>
+          <h1 data-i18n="heroHeadline"
+            class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.12] mb-5">
+            Engenharia de sistemas que cabe em hardware comum.
+          </h1>
+          <p data-i18n="heroBio" class="text-base sm:text-lg text-muted leading-relaxed mb-7">
+            Notas técnicas enxutas sobre limites reais de hardware e rede — separando explicitamente
+            <strong class="font-semibold text-ink">comportamento verificado</strong>,
+            <strong class="font-semibold text-ink">modos de falha</strong> e
+            <strong class="font-semibold text-ink">hipóteses em aberto</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#work" data-nav-section="work"
+              class="inline-flex items-center gap-2 bg-ink text-white hover:bg-stone-800 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors">
+              <span data-i18n="heroPrimaryCta">Explorar trilhas</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#contact" data-nav-section="contact" data-i18n="heroSecondaryCta"
+              class="inline-flex items-center gap-2 bg-white text-ink border border-hairline hover:border-stone-400 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors">
+              Contato
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tracks -->
+      <section id="work" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-hairline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <p data-i18n="workEyebrow" class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Pesquisa &amp; Síntese Técnica</p>
+            <h2 data-i18n="workHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Trilhas de engenharia</h2>
+          </div>
+
+          <div id="status-filters" role="group" aria-label="Filtrar trilhas por estágio epistêmico"
+            class="flex flex-wrap items-center gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <p id="filter-status" class="sr-only" aria-live="polite"></p>
+
+        <div id="project-grid" class="track-grid grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div id="foundation-teaser" class="pt-6 border-t border-hairline">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Method -->
+      <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-hairline">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <p data-i18n="aboutEyebrow" class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Método</p>
+            <h2 data-i18n="aboutHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-4">
+              Intuição primeiro, sem caixa-preta.
+            </h2>
+            <p data-i18n="aboutBody" class="text-sm sm:text-base text-muted leading-relaxed">
+              Cada nota é podada ao essencial: o modelo mental, o escopo de ambiente, o que quebra sob carga e o que ainda não foi provado.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-hairline rounded-xl p-5">
+              <div data-i18n="pillar1Eyebrow" class="font-mono text-xs text-muted mb-2">01 / INTUIÇÃO</div>
+              <h3 data-i18n="pillar1Title" class="font-semibold text-sm text-ink mb-1.5">Restrição como guia</h3>
+              <p data-i18n="pillar1Body" class="text-xs text-muted leading-relaxed">
+                Cada decisão parte de tetos reais de memória, disco e latência para ser reconstruída sem abstração opaca.
+              </p>
+            </div>
+            <div class="bg-white border border-hairline rounded-xl p-5">
+              <div data-i18n="pillar2Eyebrow" class="font-mono text-xs text-muted mb-2">02 / RIGOR</div>
+              <h3 data-i18n="pillar2Title" class="font-semibold text-sm text-ink mb-1.5">Separação epistêmica</h3>
+              <p data-i18n="pillar2Body" class="text-xs text-muted leading-relaxed">
+                Comportamento medido, modos de falha e hipóteses conceituais aparecem em blocos separados.
+              </p>
+            </div>
+            <div class="bg-white border border-hairline rounded-xl p-5">
+              <div data-i18n="pillar3Eyebrow" class="font-mono text-xs text-muted mb-2">03 / ACESSO</div>
+              <h3 data-i18n="pillar3Title" class="font-semibold text-sm text-ink mb-1.5">Aberto e bilíngue</h3>
+              <p data-i18n="pillar3Body" class="text-xs text-muted leading-relaxed">
+                Caderno aberto em português e inglês, sem rastreamento e sem cookies de terceiros.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-hairline">
+        <div
+          class="bg-white border border-hairline rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <p data-i18n="contactEyebrow" class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Contato</p>
+            <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-3">
+              Discussões técnicas, freelancing e vagas remotas.
+            </h2>
+            <p data-i18n="contactBody" class="text-sm sm:text-base text-muted leading-relaxed">
+              Escreva para debater trade-offs destas notas, propor novos temas ou conversar sobre engenharia de sistemas.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <div class="flex items-center gap-2">
+              <a href="mailto:hyukio.yama@gmail.com"
+                class="inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-stone-800 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex-1">
+                hyukio.yama@gmail.com
+              </a>
+              <button id="copy-email-btn" type="button" data-i18n="copyBtn"
+                class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg border border-hairline bg-paper hover:bg-stone-100 text-xs font-medium text-ink transition-colors"
+                aria-label="Copiar endereço de e-mail">
+                Copiar
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-hairline hover:border-stone-400 text-xs font-medium text-ink transition-colors">
+                GitHub · @hyukiody ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TRACK DETAIL VIEW (#/tracks/:slug) -->
+    <article id="detail-view" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14" aria-live="polite">
+      <!-- Populated dynamically -->
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline bg-paper">
+    <div
+      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+      <div>
+        <span class="font-medium text-ink">Henrique Yukio</span> · <span data-i18n="footerLeft">Caderno aberto (PT-BR / EN · MIT / CC-BY-4.0) · sem rastreamento, sem cookies de terceiros.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/hyukiody" target="_blank" rel="noopener noreferrer"
+          class="hover:text-ink transition-colors">GitHub · @hyukiody ↗</a>
+        <a href="#/" id="footer-top-link" data-i18n="backToTop"
+          class="text-ink font-medium hover:underline shrink-0">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption"
+    class="hidden fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-hairline">
+        <p id="lightbox-caption" class="text-xs sm:text-sm font-medium text-ink truncate pr-4"></p>
+        <button id="lightbox-close" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium text-ink transition-colors">
+          <span data-i18n="closeBtn">Fechar</span> <span class="font-mono text-[10px] text-muted">ESC</span>
+        </button>
+      </div>
+      <div class="bg-stone-900 flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" width="1200" height="896" decoding="async"
+          class="max-h-[75vh] w-auto max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 transition-all duration-200 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg">
+    Copiado
+  </div>
+
+  <script>
+    const EMAIL_ADDRESS = 'hyukio.yama@gmail.com';
+    const STORAGE_LANG_KEY = 'showcase_lang';
+    const COVER_WIDTH = 1200;
+    const COVER_HEIGHT = 896;
+
+    const I18N = {
+      pt: {
+        htmlLang: 'pt-BR',
+        pageTitle: 'Henrique Yukio — Caderno de Engenharia & Design de Sistemas',
+        metaDescription: 'Notas técnicas e educacionais de Henrique Yukio sobre agentes locais, processamento passivo em Rust e hooks orientados a eventos em Go, separando comportamento medido, modos de falha e hipóteses em aberto.',
+        ogDescription: 'Engenharia de sistemas para hardware comum: notas enxutas com escopo explícito, modos de falha e separação entre validado e conceitual.',
+        skipLink: 'Ir para o conteúdo principal',
+        navAria: 'Navegação principal',
+        mobileMenuAria: 'Abrir menu de navegação',
+        filtersAria: 'Filtrar trilhas por estágio',
+        copyEmailAria: 'Copiar endereço de e-mail',
+        trackNavAria: 'Navegação entre trilhas',
+        navWork: 'Trilhas',
+        navAbout: 'Método',
+        navContact: 'Contato',
+        heroBadge: 'Henrique Yukio · Caderno de Engenharia de Sistemas',
+        heroHeadline: 'Engenharia de sistemas que cabe em hardware comum.',
+        heroBio: 'Notas enxutas sobre limites reais — separando <strong class="font-semibold text-ink">medido</strong>, <strong class="font-semibold text-ink">falhas</strong> e <strong class="font-semibold text-ink">hipóteses</strong>.',
+        heroPrimaryCta: 'Ver trilhas',
+        heroSecondaryCta: 'Contato',
+        workEyebrow: 'Notas',
+        workHeading: 'Trilhas',
+        aboutEyebrow: 'Método',
+        aboutHeading: 'Intuição primeiro, sem caixa-preta.',
+        aboutBody: 'Cada nota traz apenas o essencial: modelo mental, escopo, limites e o que segue em aberto.',
+        pillar1Eyebrow: '01 / ESCOPO',
+        pillar1Title: 'Limites reais',
+        pillar1Body: 'Decisões partem de memória, disco e latência observáveis, sem abstração opaca.',
+        pillar2Eyebrow: '02 / EVIDÊNCIA',
+        pillar2Title: 'Blocos separados',
+        pillar2Body: 'Medido, falhas e hipóteses ficam sempre em blocos distintos.',
+        pillar3Eyebrow: '03 / ACESSO',
+        pillar3Title: 'Aberto e bilíngue',
+        pillar3Body: 'Caderno aberto em português e inglês, sem rastreamento e sem cookies de terceiros.',
+        contactEyebrow: 'Contato',
+        contactHeading: 'Discussões técnicas, freelancing e vagas remotas.',
+        contactBody: 'Escreva para debater trade-offs destas notas, propor novos temas ou conversar sobre engenharia de sistemas.',
+        copyBtn: 'Copiar',
+        copiedToast: 'E-mail copiado: hyukio.yama@gmail.com',
+        footerLeft: 'Caderno aberto (PT-BR / EN · MIT / CC-BY-4.0) · sem rastreamento, sem cookies de terceiros.',
+        backToTop: 'Voltar ao topo ↑',
+        closeBtn: 'Fechar',
+        filterAll: 'Todas',
+        filterVerified: 'Verificado',
+        filterMixed: 'Em validação',
+        filterConceptual: 'Conceitual',
+        readNote: 'Ler nota',
+        discussEmail: 'Discutir por e-mail',
+        backToTracks: 'Todas as trilhas',
+        focusLabel: 'Trilha',
+        maturityLabel: 'Estágio',
+        scopeLabel: 'Escopo',
+        stackLabel: 'Stack',
+        intuitionLabel: 'Intuição',
+        topicsLabel: 'Mecanismo',
+        epistemicHeading: 'Evidência',
+        measuredLabel: 'Medido',
+        failuresLabel: 'Falhas',
+        assumptionsLabel: 'Hipóteses',
+        cardScopePrefix: 'Escopo:',
+        discussionHookLabel: 'Questão aberta',
+        inspectPreview: 'Ampliar ⤢',
+        coverCaption: 'Diagrama conceitual da trilha. Clique para ampliar.',
+        prevTrack: '← Anterior',
+        nextTrack: 'Próxima →',
+        foundationEyebrow: 'Fundamentos · Nota',
+        foundationReadCta: 'Ler nota',
+        foundationRelatedLabel: 'Trilhas relacionadas',
+        foundationCrossLinkLabel: 'Fundamentos',
+        foundationSourcesLabel: 'Referências',
+        filterStatus: (count, label) => `Exibindo ${count} ${count === 1 ? 'trilha' : 'trilhas'} (${label}).`,
+      },
+      en: {
+        htmlLang: 'en',
+        pageTitle: 'Henrique Yukio — Systems Engineering & Design Notebook',
+        metaDescription: 'Concise educational engineering notes by Henrique Yukio covering local agents, passive Rust daemons, and event-driven Go cloud hooks, separating measured behavior, failure modes, and open assumptions.',
+        ogDescription: 'Systems engineering for everyday hardware: pruned notes with explicit scope, failure modes, and verified vs. conceptual boundaries.',
+        skipLink: 'Skip to main content',
+        navAria: 'Primary navigation',
+        mobileMenuAria: 'Open navigation menu',
+        filtersAria: 'Filter tracks by stage',
+        copyEmailAria: 'Copy email address',
+        trackNavAria: 'Track navigation',
+        navWork: 'Tracks',
+        navAbout: 'Method',
+        navContact: 'Contact',
+        heroBadge: 'Henrique Yukio · Systems Engineering Notebook',
+        heroHeadline: 'Systems engineering that fits everyday hardware.',
+        heroBio: 'Pruned notes grounded in real limits — separating <strong class="font-semibold text-ink">measured</strong>, <strong class="font-semibold text-ink">failures</strong>, and <strong class="font-semibold text-ink">assumptions</strong>.',
+        heroPrimaryCta: 'View tracks',
+        heroSecondaryCta: 'Contact',
+        workEyebrow: 'Notes',
+        workHeading: 'Tracks',
+        aboutEyebrow: 'Method',
+        aboutHeading: 'Intuition first, no black boxes.',
+        aboutBody: 'Each note keeps only the essentials: mental model, scope, limits, and open questions.',
+        pillar1Eyebrow: '01 / SCOPE',
+        pillar1Title: 'Real limits',
+        pillar1Body: 'Decisions start from observable memory, disk, and latency ceilings without opaque abstraction.',
+        pillar2Eyebrow: '02 / EVIDENCE',
+        pillar2Title: 'Separate blocks',
+        pillar2Body: 'Measured results, failures, and assumptions always sit in distinct blocks.',
+        pillar3Eyebrow: '03 / ACCESS',
+        pillar3Title: 'Open & bilingual',
+        pillar3Body: 'Open notebook in Portuguese and English, with zero tracking and no third-party cookies.',
+        contactEyebrow: 'Contact',
+        contactHeading: 'Technical talks, freelancing, and remote roles.',
+        contactBody: 'Write to discuss trade-offs in these notes, propose a topic, or talk about systems engineering work.',
+        copyBtn: 'Copy',
+        copiedToast: 'Email copied: hyukio.yama@gmail.com',
+        footerLeft: 'Open notebook (PT-BR / EN · MIT / CC-BY-4.0) · no tracking, no third-party cookies.',
+        backToTop: 'Back to top ↑',
+        closeBtn: 'Close',
+        filterAll: 'All',
+        filterVerified: 'Verified',
+        filterMixed: 'In validation',
+        filterConceptual: 'Conceptual',
+        readNote: 'Read note',
+        discussEmail: 'Discuss via email',
+        backToTracks: 'All tracks',
+        focusLabel: 'Track',
+        maturityLabel: 'Stage',
+        scopeLabel: 'Scope',
+        stackLabel: 'Stack',
+        intuitionLabel: 'Intuition',
+        topicsLabel: 'Mechanism',
+        epistemicHeading: 'Evidence',
+        measuredLabel: 'Measured',
+        failuresLabel: 'Failures',
+        assumptionsLabel: 'Assumptions',
+        cardScopePrefix: 'Scope:',
+        discussionHookLabel: 'Open question',
+        inspectPreview: 'Inspect ⤢',
+        coverCaption: 'Conceptual track diagram. Click to enlarge.',
+        prevTrack: '← Previous',
+        nextTrack: 'Next →',
+        foundationEyebrow: 'Foundations · Note',
+        foundationReadCta: 'Read note',
+        foundationRelatedLabel: 'Related tracks',
+        foundationCrossLinkLabel: 'Foundations',
+        foundationSourcesLabel: 'References',
+        filterStatus: (count, label) => `Showing ${count} ${count === 1 ? 'track' : 'tracks'} (${label}).`,
+        filterStatus: (count, label) => `Showing ${count} ${count === 1 ? 'track' : 'tracks'} (${label}).`,
+      },
+    };
+
+    const TRACKS = [
+      {
+        slug: 'operacoes-agentes-locais',
+        status: 'verified',
+        coverImage: './assets/images/local-agent-orchestrator.jpg',
+        pt: {
+          title: 'Operações com Agentes Locais',
+          category: 'Edge AI & Arquitetura',
+          statusLabel: 'Verificado',
+          updatedAt: 'Dez 2026',
+          readTime: '4 min',
+          scope: '1 GPU (8–12 GB VRAM) · Linux · agentes multiplexados',
+          summary: 'Orquestração de múltiplos agentes em uma única GPU usando fatias de tempo e estado em diretórios POSIX.',
+          intuition: 'Trate a VRAM como uma CPU de núcleo único: alterne turnos curtos e grave o estado em diretórios inspecionáveis.',
+          technologies: ['Python', 'Local LLMs', 'Time-Division', 'OCI Digests'],
+          coverAlt: 'Ilustração isométrica de pulsos concêntricos em violeta e teal circulando por um núcleo computacional escuro',
+          topics: [
+            { label: '01 · Turnos sob teto térmico', detail: 'Alterna contextos de LLM em janelas curtas para manter VRAM e temperatura dentro do limite físico.' },
+            { label: '02 · Estado em diretórios', detail: 'Transições atômicas (inbox → running → done) permitem auditar e recuperar falhas com comandos padrão do SO.' },
+            { label: '03 · Isolamento fixado', detail: 'Contêineres fixados por digest SHA-256 e sincronização autenticada entre pares locais.' },
+          ],
+          measured: 'Execução estável em host Linux único sem OOM de VRAM, com retomada imediata via leitura dos diretórios após reinício.',
+          failureModes: 'Troca frequente de pesos penaliza vazão por cold-start; gravações concorrentes geram contenção sem rename atômico.',
+          assumptions: 'Válido para baixa concorrência (dezenas de jobs/hora) em disco local; acima disso, um WAL dedicado supera diretórios.',
+          hook: 'Em que taxa de eventos diretórios atômicos deixam de ser mais simples que um log transacional dedicado?',
+          mailSubject: 'Discussão Técnica: Operações com Agentes Locais',
+        },
+        en: {
+          title: 'Local Agent Operations',
+          category: 'Edge AI & Architecture',
+          statusLabel: 'Verified',
+          updatedAt: 'Dec 2026',
+          readTime: '4 min',
+          scope: '1 GPU (8–12 GB VRAM) · Linux · time-multiplexed agents',
+          summary: 'Orchestrating multiple agents on one consumer GPU via time-division turns and POSIX directory state.',
+          intuition: 'Treat VRAM like a single-core CPU: schedule short turns and keep state in plain, inspectable directories.',
+          technologies: ['Python', 'Local LLMs', 'Time-Division', 'OCI Digests'],
+          coverAlt: 'Isometric illustration of concentric violet and teal light pulses cycling through a dark anodized compute core',
+          topics: [
+            { label: '01 · Thermal-bounded turns', detail: 'Multiplexes LLM contexts in short time slices to keep VRAM and thermals inside hardware limits.' },
+            { label: '02 · Directory state machine', detail: 'Atomic transitions (inbox → running → done) keep state debuggable and recoverable with standard OS tools.' },
+            { label: '03 · Pinned isolation', detail: 'SHA-256 pinned container digests with authenticated peer synchronization.' },
+          ],
+          measured: 'Stable runs on a single Linux host without VRAM OOMs, recovering cleanly from directory state on restart.',
+          failureModes: 'Frequent model swaps incur cold-start throughput penalties; concurrent writes contend without atomic renames.',
+          assumptions: 'Holds for modest concurrency (tens of jobs/hour) on local POSIX storage; above that, a dedicated WAL wins.',
+          hook: 'At what event throughput do atomic directories stop being simpler than a dedicated write-ahead log?',
+          mailSubject: 'Technical Discussion: Local Agent Operations',
+        },
+      },
+      {
+        slug: 'processamento-local-passivo',
+        status: 'mixed',
+        coverImage: './assets/images/edge-storage-tiering.jpg',
+        pt: {
+          title: 'Processamento Passivo em Rust',
+          category: 'Sistemas & Rust',
+          statusLabel: 'Em validação',
+          updatedAt: 'Dez 2026',
+          readTime: '5 min',
+          scope: 'Host Linux · teto de CPU/RAM · I/O em rajadas',
+          summary: 'Daemons locais de tiering e compressão atômica unindo pontuação leve e regras rígidas de retenção.',
+          intuition: 'Manutenção em segundo plano exige dois contratos: nunca disputar foreground e nunca descartar dados sem guarda determinística.',
+          technologies: ['Rust', 'Linux Daemons', 'Atomic I/O', 'cgroups'],
+          coverAlt: 'Ilustração isométrica de três camadas translúcidas de armazenamento variando de âmbar quente a ciano e carvão',
+          topics: [
+            { label: '01 · Utilidade vs. LRU puro', detail: 'Pontua arquivos por frequência, custo de recomputação e idade em vez de descartar apenas pelo último acesso.' },
+            { label: '02 · Orçamento de fundo', detail: 'Impõe teto de CPU/RAM e compressão atômica (temp + rename) para manter o host responsivo.' },
+            { label: '03 · Guardas determinísticas', detail: 'Regras fixas de retenção sempre prevalecem sobre qualquer pontuação estatística.' },
+          ],
+          measured: 'Protótipo em Rust sustenta consumo previsível de RAM e integridade em compressão atômica sob carga leve em Linux.',
+          failureModes: 'Rajadas de escrita atrasam varreduras; scorers quantizados subestimam arquivos raros críticos no cold-start.',
+          assumptions: 'Backoff adaptativo sob pressão contínua de disco e calibração em volumes > 1 TB seguem em validação.',
+          hook: 'Como ajustar a cadência de varredura durante rajadas de escrita sem acumular fila infinita de compressão?',
+          mailSubject: 'Discussão Técnica: Processamento Passivo em Rust',
+        },
+        en: {
+          title: 'Passive Local Processing in Rust',
+          category: 'Systems & Rust',
+          statusLabel: 'In validation',
+          updatedAt: 'Dec 2026',
+          readTime: '5 min',
+          scope: 'Linux host · strict CPU/RAM caps · bursty disk I/O',
+          summary: 'Low-overhead local tiering and atomic compression daemons pairing light scoring with hard retention guardrails.',
+          intuition: 'Background maintenance stays invisible under two contracts: never starve foreground work, never prune without hard guardrails.',
+          technologies: ['Rust', 'Linux Daemons', 'Atomic I/O', 'cgroups'],
+          coverAlt: 'Isometric illustration of three floating translucent storage tiers shifting from warm amber to cyan and charcoal',
+          topics: [
+            { label: '01 · Utility over pure LRU', detail: 'Scores items by frequency, recomputation cost, and recency rather than evicting solely by timestamp.' },
+            { label: '02 · Bounded background budget', detail: 'Enforces CPU/RAM caps and atomic write-then-rename compression so foreground tasks stay responsive.' },
+            { label: '03 · Deterministic guardrails', detail: 'Hard retention overrides always win over heuristic or quantized scores.' },
+          ],
+          measured: 'Local Rust prototype holds steady RAM ceilings and preserves integrity across atomic compression under light Linux load.',
+          failureModes: 'Write bursts stall background scans; lightweight quantized scorers undervalue rare-but-critical files at cold-start.',
+          assumptions: 'Adaptive scan backoff under sustained disk pressure and multi-terabyte tree calibration remain under validation.',
+          hook: 'How should background scan cadence adapt during write bursts without building unbounded compression backlog?',
+          mailSubject: 'Technical Discussion: Passive Local Processing in Rust',
+        },
+      },
+      {
+        slug: 'servicos-web-hooks-inteligentes',
+        status: 'conceptual',
+        coverImage: './assets/images/carbon-compute-scheduler.jpg',
+        pt: {
+          title: 'Hooks Reativos & Checkpointing em Go',
+          category: 'Go & Sistemas Distribuídos',
+          statusLabel: 'Conceitual',
+          updatedAt: 'Dez 2026',
+          readTime: '4 min',
+          scope: 'Instâncias spot · preempção 30–120 s · batch',
+          summary: 'Arquitetura conceitual para escuta local de preempção, checkpoints fatiados e roteamento custo × carbono.',
+          intuition: 'Em computação efêmera, resiliência vem de ler o aviso local cedo o suficiente para salvar blocos verificados antes do desligamento.',
+          technologies: ['Go', 'Webhooks', 'Checkpointing', 'FinOps / GreenOps'],
+          coverAlt: 'Ilustração de turbinas eólicas e racks de servidores conectados por linhas topográficas em esmeralda',
+          topics: [
+            { label: '01 · Polling local de metadados', detail: 'Consulta o endpoint local da instância em intervalos curtos, sem depender da API central da nuvem.' },
+            { label: '02 · Checkpoints fatiados', detail: 'Divide estado em blocos com checksum para retomar uploads interrompidos após preempção.' },
+            { label: '03 · Roteamento custo × carbono', detail: 'Seleciona região e janela ponderando preço spot e intensidade de carbono da rede.' },
+          ],
+          measured: 'Estudo estritamente conceitual: contratos desenhados, sem telemetria de produção em nuvem ainda.',
+          failureModes: 'Janelas < 30 s ou gargalo de egress quebram snapshots grandes; feeds defasados de carbono geram thrashing de migração.',
+          assumptions: 'Assume cargas batch interrompíveis com estado fatiável e APIs regionais confiáveis de intensidade de carbono.',
+          hook: 'Qual tamanho de chunk equilibra melhor overhead de checksum e evacuação garantida em menos de 60 segundos?',
+          mailSubject: 'Discussão Técnica: Hooks Reativos & Checkpointing em Go',
+        },
+        en: {
+          title: 'Reactive Hooks & Checkpointing in Go',
+          category: 'Go & Distributed Systems',
+          statusLabel: 'Conceptual',
+          updatedAt: 'Dec 2026',
+          readTime: '4 min',
+          scope: 'Spot instances · 30–120 s eviction · batch workloads',
+          summary: 'Conceptual architecture for local eviction polling, chunked verified checkpoints, and cost × carbon routing.',
+          intuition: 'On ephemeral compute, resilience comes from polling local eviction notices early enough to flush verified chunks before shutdown.',
+          technologies: ['Go', 'Webhooks', 'Checkpointing', 'FinOps / GreenOps'],
+          coverAlt: 'Illustration of wind turbines and server racks connected by emerald topographic energy contours',
+          topics: [
+            { label: '01 · Local metadata polling', detail: 'Polls the instance-local metadata endpoint at tight intervals, independent of cloud control-plane latency.' },
+            { label: '02 · Chunked checkpoints', detail: 'Splits state into checksummed chunks so interrupted uploads resume cleanly after preemption.' },
+            { label: '03 · Cost × carbon routing', detail: 'Selects regions and execution windows by weighting spot pricing against grid carbon intensity.' },
+          ],
+          measured: 'Strictly conceptual design note: interface contracts specified, with no live cloud production telemetry claimed yet.',
+          failureModes: 'Sub-30 s eviction windows or egress bottlenecks break large snapshots; stale carbon feeds cause migration thrashing.',
+          assumptions: 'Assumes interruptible batch workloads with chunk-serializable state and timely regional carbon-intensity feeds.',
+          hook: 'What checkpoint chunk size best balances checksum overhead against completing evacuation within 60 seconds?',
+          mailSubject: 'Technical Discussion: Reactive Hooks & Checkpointing in Go',
+        },
+      },
+    ];
+
+    /* SPDX-FileCopyrightText: 2026-2027 Henrique Yukio */
+    /* SPDX-License-Identifier: MIT AND CC-BY-4.0 */
+    const FOUNDATION_VALUE_PARTITION = {
+      slug: 'value-partition',
+      route: '#/foundations/value-partition',
+      status: 'conceptual',
+      readTime: { pt: '1 min', en: '1 min' },
+      category: { pt: 'Fundamentos', en: 'Foundations' },
+      statusLabel: { pt: 'Conceitual', en: 'Conceptual' },
+      title: {
+        pt: 'Valores de Fronteira',
+        en: 'Boundary Values',
+      },
+      coreIntuition: {
+        pt: 'Trate entradas, handles, intenções e snapshots como valores pequenos e imutáveis para manter posse e falhas explícitas.',
+        en: 'Model inputs, handles, intents, and snapshots as small immutable values to keep ownership and failures explicit.',
+      },
+      scopeAndStack: {
+        pt: 'Sem heap · largura fixa · cópia por valor',
+        en: 'No heap · fixed width · copy by value',
+      },
+      mechanismSteps: [
+        {
+          index: '01',
+          title: { pt: 'Enquadramento', en: 'Framing' },
+          summary: {
+            pt: 'Separe fato de entrada, contexto e resultado em valores puros, sem estado global oculto.',
+            en: 'Separate input facts, context, and outcomes as pure values with no hidden global state.',
+          },
+        },
+        {
+          index: '02',
+          title: { pt: 'Handles e cercas', en: 'Handles & fences' },
+          summary: {
+            pt: 'Use identificadores opacos com direitos explícitos e marque intenções de saída com época e prazo.',
+            en: 'Use opaque handles with explicit rights and stamp output intents with epoch and deadline.',
+          },
+        },
+        {
+          index: '03',
+          title: { pt: 'Snapshot discreto', en: 'Discrete snapshot' },
+          summary: {
+            pt: 'Registre duração por estado em relógio monotônico e proporções inteiras sem ponto flutuante.',
+            en: 'Track per-state monotonic duration and integer ratios without floating-point drift.',
+          },
+        },
+      ],
+      epistemicBreakdown: {
+        measuredBehavior: {
+          pt: 'Conceitual: sem benchmark ou código de produção publicado.',
+          en: 'Conceptual: no production benchmark or deployment claimed.',
+        },
+        failureModes: {
+          pt: [
+            'Saltos de relógio e pausas de suspensão.',
+            'Saturação de contadores finitos e cercas ignoradas.',
+            'Layout em memória tratado como formato de rede.',
+          ],
+          en: [
+            'Clock jumps and suspend gaps.',
+            'Finite counter exhaustion and unchecked fences.',
+            'In-memory layouts treated as wire formats.',
+          ],
+        },
+        openAssumptions: {
+          pt: [
+            'Estado mutável e transporte ficam fora deste escopo.',
+          ],
+          en: [
+            'Mutable state and transport adapters stay outside this scope.',
+          ],
+        },
+      },
+      openQuestion: {
+        pt: 'Quando um envelope fixo deixa de reduzir acoplamento e passa a esconder deriva de esquema?',
+        en: 'When does a fixed envelope stop reducing coupling and start hiding schema drift?',
+      },
+      mailSubject: {
+        pt: 'Discussão Técnica: Valores de Fronteira',
+        en: 'Technical Discussion: Boundary Values',
+      },
+      crossLinks: [
+        { trackSlug: 'operacoes-agentes-locais', concept: { pt: '01 · Enquadramento', en: '01 · Framing' } },
+        { trackSlug: 'processamento-local-passivo', concept: { pt: '03 · Snapshot discreto', en: '03 · Discrete snapshot' } },
+        { trackSlug: 'servicos-web-hooks-inteligentes', concept: { pt: '02 · Handles e cercas', en: '02 · Handles & fences' } },
+      ],
+      sources: [
+        {
+          id: 1,
+          citation: {
+            pt: 'IEEE; THE OPEN GROUP. <cite>IEEE Std 1003.1-2024 (Issue 8)</cite>: clock_getres, clock_gettime, clock_settime. 2024.',
+            en: 'IEEE and The Open Group, <cite>IEEE Std 1003.1-2024 (Issue 8)</cite>, “clock_getres, clock_gettime, clock_settime,” 2024.',
+          },
+          license: { pt: 'Padrão Aberto', en: 'Open Standard' },
+          url: 'https://pubs.opengroup.org/onlinepubs/9799919799/functions/clock_getres.html',
+          accessed: { pt: '1 jan. 2027', en: 'Jan. 1, 2027' },
+        },
+        {
+          id: 2,
+          citation: {
+            pt: 'LINUX MAN-PAGES PROJECT. <cite>clock_gettime(3)</cite>: Linux Programmer’s Manual.',
+            en: 'Linux man-pages project, <cite>clock_gettime(3)</cite>, Linux Programmer’s Manual.',
+          },
+          license: { pt: 'Linux-man-pages-copyleft', en: 'Linux-man-pages-copyleft' },
+          url: 'https://man7.org/linux/man-pages/man3/clock_gettime.3.html',
+          accessed: { pt: '1 jan. 2027', en: 'Jan. 1, 2027' },
+        },
+        {
+          id: 3,
+          citation: {
+            pt: 'FIELDING, R.; NOTTINGHAM, M.; RESCHKE, J. (ed.). <cite>HTTP Semantics</cite>: IETF RFC 9110, §9.2.2. jun. 2022. DOI: 10.17487/RFC9110.',
+            en: 'R. Fielding, M. Nottingham, and J. Reschke, Eds., <cite>HTTP Semantics</cite>, IETF RFC 9110, §9.2.2, Jun. 2022. doi: 10.17487/RFC9110.',
+          },
+          license: { pt: 'Especificação IETF', en: 'IETF Spec' },
+          url: 'https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2',
+          accessed: { pt: '1 jan. 2027', en: 'Jan. 1, 2027' },
+        },
+        {
+          id: 4,
+          citation: {
+            pt: 'ISO/IEC. <cite>Information technology — Programming languages — C</cite>. ISO/IEC 9899:2011 (C11) e ISO/IEC 9899:2024 (C23).',
+            en: 'ISO/IEC, <cite>Information technology — Programming languages — C</cite>, ISO/IEC 9899:2011 (C11) and ISO/IEC 9899:2024 (C23).',
+          },
+          license: { pt: 'Identificador ISO', en: 'ISO Identifier' },
+          url: null,
+        },
+        {
+          id: 5,
+          citation: {
+            pt: 'PETERS, O. <cite>slotmap</cite>: Rust slot map data structure library. GitHub.',
+            en: 'O. Peters, <cite>slotmap</cite>: Rust slot map data structure library, GitHub.',
+          },
+          license: { pt: 'Zlib', en: 'Zlib' },
+          url: 'https://github.com/orlp/slotmap',
+          accessed: { pt: '1 jan. 2027', en: 'Jan. 1, 2027' },
+        },
+        {
+          id: 6,
+          citation: {
+            pt: 'SEL4 FOUNDATION. <cite>seL4 Tutorials: Capabilities</cite>.',
+            en: 'seL4 Foundation, <cite>seL4 Tutorials: Capabilities</cite>.',
+          },
+          license: { pt: 'CC-BY-SA-4.0', en: 'CC-BY-SA-4.0' },
+          url: 'https://docs.sel4.systems/Tutorials/capabilities.html',
+          accessed: { pt: '1 jan. 2027', en: 'Jan. 1, 2027' },
+        },
+        {
+          id: 7,
+          citation: {
+            pt: 'DENNIS, J. B.; VAN HORN, E. C. Programming Semantics for Multiprogrammed Computations. <cite>Commun. ACM</cite>, v. 9, n. 3, p. 143–155, mar. 1966. DOI: 10.1145/357980.357993.',
+            en: 'J. B. Dennis and E. C. Van Horn, “Programming Semantics for Multiprogrammed Computations,” <cite>Commun. ACM</cite>, vol. 9, no. 3, pp. 143–155, Mar. 1966. doi: 10.1145/357980.357993.',
+          },
+          license: { pt: 'Referência DOI', en: 'DOI Reference' },
+          url: 'https://doi.org/10.1145/357980.357993',
+        },
+        {
+          id: 8,
+          citation: {
+            pt: 'KLEPPMANN, M. <cite>How to do distributed locking</cite>. 8 fev. 2016.',
+            en: 'M. Kleppmann, “How to do distributed locking,” Feb. 8, 2016.',
+          },
+          license: { pt: 'Apenas Link Externo', en: 'External Link Only' },
+          url: 'https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html',
+          accessed: { pt: '1 jan. 2027', en: 'Jan. 1, 2027' },
+        },
+      ],
+    };
+
+    const FOUNDATIONS = [FOUNDATION_VALUE_PARTITION];
+
+    const STATUS_STYLES = {
+      verified: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      mixed: 'bg-blue-50 text-blue-800 border-blue-200',
+      conceptual: 'bg-amber-50 text-amber-800 border-amber-200',
+    };
+
+    const STATUS_FILTER_KEYS = [
+      ['ALL', 'filterAll'],
+      ['verified', 'filterVerified'],
+      ['mixed', 'filterMixed'],
+      ['conceptual', 'filterConceptual'],
+    ];
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch { }
+    }
+
+    function getScrollBehavior() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+    }
+
+    /**
+     * Language resolution precedence:
+     * 1. ?lang=pt|en (scopes active view without mutating localStorage)
+     * 2. localStorage ('showcase_lang')
+     * 3. Browser locale (navigator.languages / navigator.language)
+     * 4. Default: 'pt'
+     */
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = (params.get('lang') || '').toLowerCase();
+      if (queryLang === 'en' || queryLang === 'pt') return queryLang;
+
+      const saved = safeStorageGet(STORAGE_LANG_KEY);
+      if (saved === 'en' || saved === 'pt') return saved;
+
+      const locales = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : (navigator.language ? [navigator.language] : []);
+      for (const locale of locales) {
+        const lower = String(locale || '').toLowerCase();
+        if (lower.startsWith('pt')) return 'pt';
+        if (lower.startsWith('en')) return 'en';
+      }
+
+      return 'pt';
+    }
+
+    const state = {
+      lang: detectInitialLang(),
+      activeStatus: 'ALL',
+      currentSlug: null,
+      currentFoundation: null,
+    };
+
+    const homeView = document.getElementById('home-view');
+    const detailView = document.getElementById('detail-view');
+    const primaryNav = document.getElementById('primary-nav');
+    const statusFiltersEl = document.getElementById('status-filters');
+    const projectGridEl = document.getElementById('project-grid');
+    const foundationTeaserEl = document.getElementById('foundation-teaser');
+    const filterStatusEl = document.getElementById('filter-status');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const toastEl = document.getElementById('toast');
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+
+    let toastTimer = null;
+    let lastFocusedEl = null;
+
+    function t(key) {
+      return I18N[state.lang][key];
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function applyStaticTranslations() {
+      const dict = I18N[state.lang];
+      document.documentElement.lang = dict.htmlLang;
+      document.getElementById('skip-link').textContent = dict.skipLink;
+      if (metaDescEl) metaDescEl.setAttribute('content', dict.metaDescription);
+      if (ogTitleEl) ogTitleEl.setAttribute('content', dict.pageTitle);
+      if (ogDescEl) ogDescEl.setAttribute('content', dict.ogDescription);
+      if (primaryNav) primaryNav.setAttribute('aria-label', dict.navAria);
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-label', dict.mobileMenuAria);
+      if (statusFiltersEl) statusFiltersEl.setAttribute('aria-label', dict.filtersAria);
+      if (copyEmailBtn) copyEmailBtn.setAttribute('aria-label', dict.copyEmailAria);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] === undefined) return;
+        if (key === 'heroBio') {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const active = btn.getAttribute('data-lang-btn') === state.lang;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-full bg-ink text-white font-semibold transition-colors'
+          : 'px-2.5 py-1 rounded-full text-muted hover:text-ink transition-colors';
+      });
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'pt' && lang !== 'en') return;
+      state.lang = lang;
+      safeStorageSet(STORAGE_LANG_KEY, lang);
+
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.set('lang', lang);
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      } catch { }
+
+      applyStaticTranslations();
+      renderFilters();
+      renderTrackGrid();
+      renderFoundationTeaser();
+      if (state.currentSlug !== null) {
+        renderTrackDetail(state.currentSlug);
+      } else if (state.currentFoundation !== null) {
+        renderFoundationDetail(state.currentFoundation);
+      } else {
+        document.title = t('pageTitle');
+      }
+    }
+
+    function renderFilters() {
+      const counts = { ALL: TRACKS.length, verified: 0, mixed: 0, conceptual: 0 };
+      TRACKS.forEach((item) => {
+        counts[item.status] = (counts[item.status] || 0) + 1;
+      });
+
+      statusFiltersEl.innerHTML = STATUS_FILTER_KEYS
+        .map(([statusKey, labelKey]) => {
+          const isActive = state.activeStatus === statusKey;
+          const classes = isActive
+            ? 'bg-ink text-white border-ink'
+            : 'bg-white text-muted border-hairline hover:border-stone-400 hover:text-ink';
+          return `
+            <button
+              type="button"
+              data-status="${statusKey}"
+              aria-pressed="${isActive}"
+              class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${classes}"
+            >
+              ${t(labelKey)} <span class="opacity-70 ml-0.5">${counts[statusKey]}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      statusFiltersEl.querySelectorAll('button[data-status]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeStatus = btn.getAttribute('data-status');
+          renderFilters();
+          renderTrackGrid();
+        });
+      });
+    }
+
+    function buildMailto(subject) {
+      return `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}`;
+    }
+
+    function renderTrackGrid() {
+      const filtered =
+        state.activeStatus === 'ALL'
+          ? TRACKS
+          : TRACKS.filter((item) => item.status === state.activeStatus);
+
+      const labelEntry = STATUS_FILTER_KEYS.find(([k]) => k === state.activeStatus) || STATUS_FILTER_KEYS[0];
+      filterStatusEl.textContent = I18N[state.lang].filterStatus(filtered.length, t(labelEntry[1]));
+
+      projectGridEl.innerHTML = filtered
+        .map((track) => {
+          const loc = track[state.lang];
+          const badgeClass = STATUS_STYLES[track.status] || STATUS_STYLES.mixed;
+
+          return `
+            <article class="project-card group bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col hover:border-stone-400 hover:shadow-sm transition-all">
+              <a href="#/tracks/${track.slug}" class="block relative aspect-[16/10] overflow-hidden bg-stone-100 border-b border-hairline">
+                <img
+                  src="${track.coverImage}"
+                  alt="${loc.coverAlt}"
+                  width="${COVER_WIDTH}"
+                  height="${COVER_HEIGHT}"
+                  loading="lazy"
+                  decoding="async"
+                  class="card-img w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border backdrop-blur-sm ${badgeClass}">
+                  ${loc.statusLabel}
+                </span>
+              </a>
+
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px] text-muted">
+                  <span class="font-mono uppercase tracking-wider">${loc.category}</span>
+                  <span class="font-mono">${loc.readTime}</span>
+                </div>
+
+                <h3 class="text-xl font-semibold tracking-tight text-ink mb-2">
+                  <a href="#/tracks/${track.slug}" class="hover:underline decoration-stone-400 underline-offset-4">
+                    ${loc.title}
+                  </a>
+                </h3>
+
+                <p class="text-sm text-muted leading-relaxed mb-4 flex-1">
+                  ${loc.summary}
+                </p>
+
+                <div class="bg-stone-50/70 border border-hairline rounded-lg px-3 py-2 mb-4 text-xs text-stone-700">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted">${t('cardScopePrefix')}</span>
+                  <span class="ml-0.5">${loc.scope}</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${loc.technologies
+              .map(
+                (tech) =>
+                  `<span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-mono text-[11px]">${tech}</span>`
+              )
+              .join('')}
+                </div>
+
+                <div class="pt-3.5 border-t border-hairline flex items-center justify-between text-xs font-medium">
+                  <a href="#/tracks/${track.slug}" class="inline-flex items-center gap-1 text-ink hover:text-blue-700 transition-colors">
+                    ${t('readNote')} <span aria-hidden="true">→</span>
+                  </a>
+                  <span class="font-mono text-[11px] text-muted">${loc.updatedAt}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openLightbox(src, alt, caption) {
+      lastFocusedEl = document.activeElement;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.classList.contains('hidden')) return;
+      lightbox.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function renderFoundationTeaser() {
+      if (!foundationTeaserEl) return;
+      const item = FOUNDATION_VALUE_PARTITION;
+      const lang = state.lang;
+      const badgeClass = STATUS_STYLES[item.status] || STATUS_STYLES.conceptual;
+
+      foundationTeaserEl.innerHTML = `
+        <div class="bg-stone-50/70 border border-dashed border-stone-300 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${badgeClass}">
+                ${item.statusLabel[lang]}
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">${t('foundationEyebrow')} · ${item.readTime[lang]}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold tracking-tight text-ink mb-1">
+              <a href="${item.route}" class="hover:underline decoration-stone-400 underline-offset-4">
+                ${item.category[lang]} — ${item.title[lang]}
+              </a>
+            </h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              ${item.scopeAndStack[lang]}
+            </p>
+          </div>
+          <a href="${item.route}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-hairline hover:border-stone-400 text-xs font-medium text-ink transition-colors shrink-0">
+            ${t('foundationReadCta')} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
+    }
+
+    function renderFoundationDetail(slug) {
+      const item = FOUNDATIONS.find((f) => f.slug === slug);
+      if (!item) {
+        window.location.hash = '#/';
+        return;
+      }
+
+      const lang = state.lang;
+      const badgeClass = STATUS_STYLES[item.status] || STATUS_STYLES.conceptual;
+      const mailHref = buildMailto(item.mailSubject[lang]);
+      const failureModes = item.epistemicBreakdown.failureModes[lang];
+      const openAssumptions = item.epistemicBreakdown.openAssumptions[lang];
+
+      document.title = `${item.title[lang]} — Henrique Yukio`;
+
+      detailView.innerHTML = `
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <a href="#/" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink transition-colors">
+            <span aria-hidden="true">←</span> ${t('backToTracks')}
+          </a>
+          <span class="font-mono text-xs text-muted">${item.category[lang]} · ${item.readTime[lang]}</span>
+        </div>
+
+        <header class="mb-7">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeClass}">
+              ${item.statusLabel[lang]}
+            </span>
+            <span class="font-mono text-xs uppercase tracking-wider text-muted">${item.category[lang]}</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
+            ${item.title[lang]}
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            ${item.scopeAndStack[lang]}
+          </p>
+        </header>
+
+        <!-- Core Intuition -->
+        <section class="bg-stone-100/80 border border-hairline rounded-2xl p-5 mb-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">${t('intuitionLabel')}</div>
+          <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">${item.coreIntuition[lang]}</p>
+        </section>
+
+        <!-- Mechanism -->
+        <section class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 mb-8">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">${t('topicsLabel')}</div>
+          <ol class="space-y-4">
+            ${item.mechanismSteps
+          .map(
+            (step) => `
+                <li class="border-l-2 border-stone-300 pl-3.5">
+                  <div class="font-mono text-xs font-semibold text-ink mb-0.5">${step.index} · ${step.title[lang]}</div>
+                  <p class="text-xs sm:text-sm text-muted leading-relaxed">${step.summary[lang]}</p>
+                </li>
+              `
+          )
+          .join('')}
+          </ol>
+        </section>
+
+        <!-- Epistemic Breakdown -->
+        <section class="mb-8">
+          <div class="font-mono text-xs uppercase tracking-wider text-muted mb-3">${t('epistemicHeading')}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-emerald-200 rounded-xl p-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-800 font-semibold mb-2">${t('measuredLabel')}</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.epistemicBreakdown.measuredBehavior[lang]}</p>
+            </div>
+            <div class="bg-white border border-amber-200 rounded-xl p-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-amber-800 font-semibold mb-2">${t('failuresLabel')}</div>
+              <ul class="space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
+                ${failureModes.map((line) => `<li>· ${line}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="bg-white border border-blue-200 rounded-xl p-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-blue-800 font-semibold mb-2">${t('assumptionsLabel')}</div>
+              <ul class="space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
+                ${openAssumptions.map((line) => `<li>· ${line}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Open Question & Email CTA -->
+        <section class="bg-stone-100/80 border border-hairline rounded-2xl p-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="max-w-xl">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">${t('discussionHookLabel')}</div>
+            <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">“${item.openQuestion[lang]}”</p>
+          </div>
+          <a href="${mailHref}" class="inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-stone-800 px-4 py-2.5 rounded-lg text-xs font-medium transition-colors shrink-0">
+            ${t('discussEmail')} ↗
+          </a>
+        </section>
+
+        <!-- Related Tracks & Bibliographic References -->
+        <div class="space-y-4 pt-6 border-t border-hairline">
+          <section aria-labelledby="related-heading" class="bg-white border border-hairline rounded-xl p-5">
+            <h2 id="related-heading" class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">${t('foundationRelatedLabel')}</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${item.crossLinks
+          .map((link) => {
+            const target = TRACKS.find((tr) => tr.slug === link.trackSlug);
+            if (!target) return '';
+            return `
+                    <li class="flex flex-col gap-1.5 text-xs sm:text-sm bg-stone-50/70 border border-hairline rounded-lg p-4">
+                      <a href="#/tracks/${target.slug}" class="font-medium text-ink hover:text-blue-700 hover:underline underline-offset-4 transition-colors">
+                        ${target[lang].title}
+                      </a>
+                      <span class="font-mono text-[11px] text-stone-700">${link.concept[lang]}</span>
+                    </li>
+                  `;
+          })
+          .join('')}
+            </ul>
+          </section>
+
+          <details class="bg-white border border-hairline rounded-xl p-5">
+            <summary class="font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink transition-colors">
+              ${t('foundationSourcesLabel')} (${item.sources.length})
+            </summary>
+            <ol class="space-y-2 pt-4 text-xs text-muted leading-relaxed">
+              ${item.sources
+          .map(
+            (src) => `
+                  <li id="ref-${src.id}" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-stone-50/70 border border-hairline rounded-lg px-3.5 py-2.5">
+                    <span class="min-w-0 flex-1">
+                      <span class="font-mono text-ink">[${src.id}]</span>
+                      ${src.citation[lang]}
+                      ${src.accessed ? `<span>${lang === 'pt' ? `Acesso em: ${src.accessed.pt}.` : `Accessed: ${src.accessed.en}.`}</span>` : ''}
+                      ${src.url
+                ? `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-blue-700 hover:underline underline-offset-4 transition-colors">
+                            ${lang === 'pt' ? 'Acessar' : 'Open'} <span aria-hidden="true">↗</span><span class="sr-only"> (${lang === 'pt' ? 'abre em nova aba' : 'opens in a new tab'})</span>
+                          </a>`
+                : ''}
+                    </span>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 shrink-0">${src.license[lang]}</span>
+                  </li>
+                `
+          )
+          .join('')}
+            </ol>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderTrackDetail(slug) {
+      const idx = TRACKS.findIndex((p) => p.slug === slug);
+      if (idx === -1) {
+        window.location.hash = '#/';
+        return;
+      }
+
+      const track = TRACKS[idx];
+      const loc = track[state.lang];
+      const prevTrack = TRACKS[(idx - 1 + TRACKS.length) % TRACKS.length];
+      const nextTrack = TRACKS[(idx + 1) % TRACKS.length];
+      const badgeClass = STATUS_STYLES[track.status] || STATUS_STYLES.mixed;
+      const mailHref = buildMailto(loc.mailSubject);
+      const foundationRef = FOUNDATION_VALUE_PARTITION.crossLinks.find((l) => l.trackSlug === track.slug);
+
+      document.title = `${loc.title} — Henrique Yukio`;
+
+      detailView.innerHTML = `
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <a href="#/" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink transition-colors">
+            <span aria-hidden="true">←</span> ${t('backToTracks')}
+          </a>
+          <span class="font-mono text-xs text-muted">${loc.updatedAt} · ${loc.readTime}</span>
+        </div>
+
+        <header class="mb-7">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeClass}">
+              ${loc.statusLabel}
+            </span>
+            <span class="font-mono text-xs uppercase tracking-wider text-muted">${loc.category}</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
+            ${loc.title}
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            ${loc.summary}
+          </p>
+        </header>
+
+        <!-- Core Intuition -->
+        <section class="bg-stone-100/80 border border-hairline rounded-2xl p-5 mb-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">${t('intuitionLabel')}</div>
+          <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">${loc.intuition}</p>
+        </section>
+
+        <!-- Scope & Stack -->
+        <section class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">${t('focusLabel')}</div>
+            <div class="text-sm font-medium text-ink">${loc.category}</div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">${t('maturityLabel')}</div>
+            <div class="text-sm font-medium text-ink">${loc.statusLabel}</div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">${t('scopeLabel')}</div>
+            <div class="text-sm font-medium text-ink">${loc.scope}</div>
+          </div>
+          <div class="sm:col-span-3 pt-4 border-t border-hairline">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">${t('stackLabel')}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${loc.technologies
+          .map(
+            (tech) =>
+              `<span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-800 font-mono text-xs">${tech}</span>`
+          )
+          .join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Diagram & 3-Step Mechanism -->
+        <section class="mb-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-6 bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col">
+            <button
+              type="button"
+              id="open-cover-lightbox"
+              class="group relative aspect-[4/3] w-full overflow-hidden bg-stone-100 text-left"
+              aria-label="${loc.title}"
+            >
+              <img
+                src="${track.coverImage}"
+                alt="${loc.coverAlt}"
+                width="${COVER_WIDTH}"
+                height="${COVER_HEIGHT}"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform"
+              />
+              <span class="absolute bottom-3 right-3 bg-stone-900/80 text-white text-[11px] font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                ${t('inspectPreview')}
+              </span>
+            </button>
+            <div class="px-4 py-3 text-xs text-muted border-t border-hairline">
+              ${t('coverCaption')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white border border-hairline rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">${t('topicsLabel')}</div>
+              <ol class="space-y-4">
+                ${loc.topics
+          .map(
+            (step) => `
+                    <li class="border-l-2 border-stone-300 pl-3.5">
+                      <div class="font-mono text-xs font-semibold text-ink mb-0.5">${step.label}</div>
+                      <p class="text-xs sm:text-sm text-muted leading-relaxed">${step.detail}</p>
+                    </li>
+                  `
+          )
+          .join('')}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- Epistemic Breakdown -->
+        <section class="mb-8">
+          <div class="font-mono text-xs uppercase tracking-wider text-muted mb-3">${t('epistemicHeading')}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-emerald-200 rounded-xl p-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-800 font-semibold mb-2">${t('measuredLabel')}</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${loc.measured}</p>
+            </div>
+            <div class="bg-white border border-amber-200 rounded-xl p-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-amber-800 font-semibold mb-2">${t('failuresLabel')}</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${loc.failureModes}</p>
+            </div>
+            <div class="bg-white border border-blue-200 rounded-xl p-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-blue-800 font-semibold mb-2">${t('assumptionsLabel')}</div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${loc.assumptions}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Open Question & Email CTA -->
+        <section class="bg-stone-100/80 border border-hairline rounded-2xl p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="max-w-xl">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">${t('discussionHookLabel')}</div>
+            <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">“${loc.hook}”</p>
+          </div>
+          <a href="${mailHref}" class="inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-stone-800 px-4 py-2.5 rounded-lg text-xs font-medium transition-colors shrink-0">
+            ${t('discussEmail')} ↗
+          </a>
+        </section>
+
+        ${foundationRef
+          ? `
+        <!-- Related Foundation Note -->
+        <section class="bg-stone-50/70 border border-dashed border-stone-300 rounded-xl px-4 py-3 mb-10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-muted">${t('foundationCrossLinkLabel')}</span>
+            <span class="font-medium text-ink">${FOUNDATION_VALUE_PARTITION.title[state.lang]}</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">${foundationRef.concept[state.lang]}</span>
+          </div>
+          <a href="${FOUNDATION_VALUE_PARTITION.route}" class="font-medium text-ink hover:text-blue-700 transition-colors shrink-0">
+            ${t('foundationReadCta')} →
+          </a>
+        </section>`
+          : ''}
+
+        <!-- Track Pagination -->
+        <nav aria-label="${t('trackNavAria')}" class="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="#/tracks/${prevTrack.slug}" class="group bg-white border border-hairline hover:border-stone-400 rounded-xl p-4 transition-colors">
+            <div class="font-mono text-[11px] text-muted mb-1">${t('prevTrack')}</div>
+            <div class="text-sm font-semibold text-ink group-hover:text-blue-700 transition-colors">${prevTrack[state.lang].title}</div>
+          </a>
+          <a href="#/tracks/${nextTrack.slug}" class="group bg-white border border-hairline hover:border-stone-400 rounded-xl p-4 sm:text-right transition-colors">
+            <div class="font-mono text-[11px] text-muted mb-1">${t('nextTrack')}</div>
+            <div class="text-sm font-semibold text-ink group-hover:text-blue-700 transition-colors">${nextTrack[state.lang].title}</div>
+          </a>
+        </nav>
+      `;
+
+      const coverBtn = document.getElementById('open-cover-lightbox');
+      if (coverBtn) {
+        coverBtn.addEventListener('click', () => {
+          openLightbox(track.coverImage, loc.coverAlt, loc.title);
+        });
+      }
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash || '#/';
+      closeLightbox();
+
+      if (hash.startsWith('#/tracks/') || hash.startsWith('#/projects/')) {
+        const slug = hash.replace(/^#\/(tracks|projects)\//, '').trim();
+        state.currentSlug = slug;
+        state.currentFoundation = null;
+        homeView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+        renderTrackDetail(slug);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else if (hash.startsWith('#/foundations/')) {
+        const slug = hash.replace(/^#\/foundations\//, '').trim();
+        state.currentSlug = null;
+        state.currentFoundation = slug;
+        homeView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+        renderFoundationDetail(slug);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        state.currentSlug = null;
+        state.currentFoundation = null;
+        detailView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        document.title = t('pageTitle');
+
+        if (hash === '#work' || hash === '#about' || hash === '#contact') {
+          const target = document.getElementById(hash.slice(1));
+          if (target) target.scrollIntoView({ behavior: getScrollBehavior() });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-btn')));
+    });
+
+    document.querySelectorAll('a[data-nav-section]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const sectionId = link.getAttribute('data-nav-section');
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+
+        if (state.currentSlug !== null || state.currentFoundation !== null) {
+          window.location.hash = `#${sectionId}`;
+        } else {
+          const target = document.getElementById(sectionId);
+          if (target) target.scrollIntoView({ behavior: getScrollBehavior() });
+        }
+      });
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(EMAIL_ADDRESS);
+        } else {
+          throw new Error('Fallback');
+        }
+        showToast(t('copiedToast'));
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL_ADDRESS;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(t('copiedToast'));
+        } catch {
+          showToast(EMAIL_ADDRESS);
+        }
+        document.body.removeChild(ta);
+      }
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    window.addEventListener('hashchange', handleRoute);
+    applyStaticTranslations();
+    renderFilters();
+    renderTrackGrid();
+    renderFoundationTeaser();
+    handleRoute();
+  </script>
+</body>
+
+</html>

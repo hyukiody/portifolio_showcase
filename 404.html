@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026-2027 Henrique Yukio -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Redirecionando — Henrique Yukio</title>
+  <link rel="canonical" href="https://hyukiody.github.io/portifolio_showcase/" />
+  <meta http-equiv="refresh" content="2; url=/portifolio_showcase/" />
+  <script>
+    (function () {
+      var repoBase = '/portifolio_showcase/';
+      var pathname = window.location.pathname || '/';
+      var isRepoSubpath = pathname === '/portifolio_showcase' || pathname.indexOf(repoBase) === 0;
+      var base = isRepoSubpath ? repoBase : '/';
+
+      var searchParams = new URLSearchParams(window.location.search);
+      var lang = searchParams.get('lang');
+      var query = (lang === 'pt' || lang === 'en') ? ('?lang=' + lang) : '';
+
+      var relPath = isRepoSubpath ? pathname.slice(base.length) : pathname.replace(/^\/+/, '');
+      relPath = relPath.replace(/^\/+|\/+$/g, '');
+
+      var hash = window.location.hash;
+      var isValidHash = hash && /^#\/?[a-zA-Z0-9/_-]*$/.test(hash);
+      if (!isValidHash) {
+        if (relPath.indexOf('tracks/') === 0 || relPath.indexOf('projects/') === 0 || relPath.indexOf('foundations/') === 0) {
+          hash = '#/' + relPath.replace(/[^a-zA-Z0-9/_-]/g, '');
+        } else {
+          hash = '#/';
+        }
+      }
+
+      window.location.replace(base + query + hash);
+    })();
+  </script>
+</head>
+
+<body style="font-family: system-ui, -apple-system, sans-serif; background: #fafaf8; color: #141413; padding: 2rem; line-height: 1.5;">
+  <p>
+    Redirecionando para o <a href="/portifolio_showcase/" style="color: #1d4ed8;">portal de notas técnicas</a>…
+    <br />
+    <span style="color: #57534e; font-size: 0.875rem;">Redirecting to the <a href="/portifolio_showcase/?lang=en" style="color: #1d4ed8;">engineering showcase portal</a>…</span>
+  </p>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+# Build & test artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.out
+*.exe
+a.out
+*.dSYM/
+*.gcda
+*.gcno
+*.gcov
+core
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies & generated output
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
